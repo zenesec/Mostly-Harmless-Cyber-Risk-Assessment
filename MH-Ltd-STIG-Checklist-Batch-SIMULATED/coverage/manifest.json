@@ -1,0 +1,356 @@
+{
+  "date": "2026-10-16",
+  "data_origin": "Synthetic portfolio; technician fields intentionally concise.",
+  "assets": [
+    {
+      "asset": {
+        "name": "MH-LT-001",
+        "type": "Employee laptop",
+        "vlan": "10",
+        "model": "Dell Latitude 5450",
+        "os": "Windows 11 Pro 24H2",
+        "ip": "10.20.10.101",
+        "mac": "02:4D:48:00:00:01"
+      },
+      "file": "checklists/MH-LT-001-STIG-Checklists-SIMULATED.ckl",
+      "benchmarks": [
+        "Microsoft_Windows_11_STIG",
+        "Windows_Firewall_with_Advanced_Security",
+        "MS_Defender_Antivirus",
+        "MS_Edge_STIG",
+        "MS_Office_365_ProPlus_STIG"
+      ],
+      "counts": {
+        "Not_Reviewed": 119,
+        "NotAFinding": 364,
+        "Open": 43,
+        "Not_Applicable": 19
+      },
+      "checks": 545,
+      "sha256": "82c9d24c28a5ee336953cdb8e2a1f13d2f4a758bdf5942d2d0950c23bf17e4e1"
+    },
+    {
+      "asset": {
+        "name": "MH-LT-002",
+        "type": "Employee laptop",
+        "vlan": "10",
+        "model": "Dell Latitude 5450",
+        "os": "Windows 11 Pro 24H2",
+        "ip": "10.20.10.102",
+        "mac": "02:4D:48:00:00:02"
+      },
+      "file": "checklists/MH-LT-002-STIG-Checklists-SIMULATED.ckl",
+      "benchmarks": [
+        "Microsoft_Windows_11_STIG",
+        "Windows_Firewall_with_Advanced_Security",
+        "MS_Defender_Antivirus",
+        "MS_Edge_STIG",
+        "MS_Office_365_ProPlus_STIG"
+      ],
+      "counts": {
+        "Not_Reviewed": 119,
+        "NotAFinding": 364,
+        "Open": 43,
+        "Not_Applicable": 19
+      },
+      "checks": 545,
+      "sha256": "e0a249e257e36ef1d3c785500b349a404a404df4f203d3b08ad5b290c3d421b0"
+    },
+    {
+      "asset": {
+        "name": "MH-LT-003",
+        "type": "Employee laptop",
+        "vlan": "10",
+        "model": "Dell Latitude 5450",
+        "os": "Windows 11 Pro 24H2",
+        "ip": "10.20.10.103",
+        "mac": "02:4D:48:00:00:03"
+      },
+      "file": "checklists/MH-LT-003-STIG-Checklists-SIMULATED.ckl",
+      "benchmarks": [
+        "Microsoft_Windows_11_STIG",
+        "Windows_Firewall_with_Advanced_Security",
+        "MS_Defender_Antivirus",
+        "MS_Edge_STIG",
+        "MS_Office_365_ProPlus_STIG"
+      ],
+      "counts": {
+        "Not_Reviewed": 119,
+        "NotAFinding": 363,
+        "Open": 44,
+        "Not_Applicable": 19
+      },
+      "checks": 545,
+      "sha256": "7db473568f2d11f81f8ce62bba8b9213b5f8a6030396e860711122019dbf59f0"
+    },
+    {
+      "asset": {
+        "name": "MH-LT-004",
+        "type": "Employee laptop",
+        "vlan": "10",
+        "model": "Dell Latitude 5450",
+        "os": "Windows 11 Pro 24H2",
+        "ip": "10.20.10.104",
+        "mac": "02:4D:48:00:00:04"
+      },
+      "file": "checklists/MH-LT-004-STIG-Checklists-SIMULATED.ckl",
+      "benchmarks": [
+        "Microsoft_Windows_11_STIG",
+        "Windows_Firewall_with_Advanced_Security",
+        "MS_Defender_Antivirus",
+        "MS_Edge_STIG",
+        "MS_Office_365_ProPlus_STIG"
+      ],
+      "counts": {
+        "Not_Reviewed": 119,
+        "NotAFinding": 363,
+        "Open": 44,
+        "Not_Applicable": 19
+      },
+      "checks": 545,
+      "sha256": "fc5a72fa0c98d1542f918ae3950adff35eeb4ad0b11cf0a256fa92a8e3c91e91"
+    },
+    {
+      "asset": {
+        "name": "MH-LT-005",
+        "type": "Employee laptop",
+        "vlan": "10",
+        "model": "Dell Latitude 5450",
+        "os": "Windows 11 Pro 24H2",
+        "ip": "10.20.10.105",
+        "mac": "02:4D:48:00:00:05"
+      },
+      "file": "checklists/MH-LT-005-STIG-Checklists-SIMULATED.ckl",
+      "benchmarks": [
+        "Microsoft_Windows_11_STIG",
+        "Windows_Firewall_with_Advanced_Security",
+        "MS_Defender_Antivirus",
+        "MS_Edge_STIG",
+        "MS_Office_365_ProPlus_STIG"
+      ],
+      "counts": {
+        "Not_Reviewed": 119,
+        "NotAFinding": 362,
+        "Open": 45,
+        "Not_Applicable": 19
+      },
+      "checks": 545,
+      "sha256": "a88de6c3128024a15b04b77c77c1f180983588584c6d3490698ecbe20b09f18e"
+    },
+    {
+      "asset": {
+        "name": "MH-ADM-01",
+        "type": "Administrator workstation",
+        "vlan": "10",
+        "model": "Dell Precision 3680 Tower",
+        "os": "Windows 11 Pro 24H2",
+        "ip": "10.20.10.11",
+        "mac": "02:4D:48:00:00:65"
+      },
+      "file": "checklists/MH-ADM-01-STIG-Checklists-SIMULATED.ckl",
+      "benchmarks": [
+        "Microsoft_Windows_11_STIG",
+        "Windows_Firewall_with_Advanced_Security",
+        "MS_Defender_Antivirus",
+        "MS_Edge_STIG",
+        "Windows_PAW_STIG"
+      ],
+      "counts": {
+        "Not_Reviewed": 128,
+        "NotAFinding": 261,
+        "Open": 38,
+        "Not_Applicable": 3
+      },
+      "checks": 430,
+      "sha256": "aaddea10c7c139ffb6e3bcd85263df57ece4e4e25ec189e4ebd5e3e51a1e1363"
+    },
+    {
+      "asset": {
+        "name": "MH-ADM-02",
+        "type": "Administrator workstation",
+        "vlan": "10",
+        "model": "Dell Precision 3680 Tower",
+        "os": "Windows 11 Pro 24H2",
+        "ip": "10.20.10.12",
+        "mac": "02:4D:48:00:00:66"
+      },
+      "file": "checklists/MH-ADM-02-STIG-Checklists-SIMULATED.ckl",
+      "benchmarks": [
+        "Microsoft_Windows_11_STIG",
+        "Windows_Firewall_with_Advanced_Security",
+        "MS_Defender_Antivirus",
+        "MS_Edge_STIG",
+        "Windows_PAW_STIG"
+      ],
+      "counts": {
+        "Not_Reviewed": 128,
+        "NotAFinding": 261,
+        "Open": 38,
+        "Not_Applicable": 3
+      },
+      "checks": 430,
+      "sha256": "a335673f2a75acfba7f5ecffb8ab6a403913ed080ece5189c89eafc06f6de61f"
+    },
+    {
+      "asset": {
+        "name": "MH-FW-01",
+        "type": "Firewall / VPN gateway",
+        "vlan": "20",
+        "model": "Fortinet FortiGate 60F",
+        "os": "FortiOS 7.4.5",
+        "ip": "10.20.0.1",
+        "mac": "02:4D:48:00:00:C9"
+      },
+      "file": "checklists/MH-FW-01-STIG-Checklists-SIMULATED.ckl",
+      "benchmarks": [
+        "FN_FortiGate_Firewall_NDM_STIG",
+        "FN_FortiGate_Firewall_STIG"
+      ],
+      "counts": {
+        "NotAFinding": 43,
+        "Open": 31,
+        "Not_Reviewed": 13,
+        "Not_Applicable": 2
+      },
+      "checks": 89,
+      "sha256": "26183701627740967f338b052c6a50a12b756b6ae25d6088eb74c2dd67b916bd"
+    },
+    {
+      "asset": {
+        "name": "MH-CSW-01",
+        "type": "Core switch",
+        "vlan": "20",
+        "model": "Cisco Catalyst C9200L-24P-4G",
+        "os": "IOS XE 17.12.4",
+        "ip": "10.20.0.11",
+        "mac": "02:4D:48:00:00:CA"
+      },
+      "file": "checklists/MH-CSW-01-STIG-Checklists-SIMULATED.ckl",
+      "benchmarks": [
+        "Cisco_IOS_XE_Switch_NDM_STIG",
+        "Cisco_IOS_XE_Switch_L2S_STIG"
+      ],
+      "counts": {
+        "Open": 37,
+        "Not_Reviewed": 7,
+        "NotAFinding": 14,
+        "Not_Applicable": 6
+      },
+      "checks": 64,
+      "sha256": "6f129897cc065dab1d47d5e52cb29ed2807ebc4ecd521588038e4891bad092bb"
+    },
+    {
+      "asset": {
+        "name": "MH-ASW-02",
+        "type": "Access switch",
+        "vlan": "20",
+        "model": "Cisco Catalyst C9200L-48P-4G",
+        "os": "IOS XE 17.12.4",
+        "ip": "10.20.0.13",
+        "mac": "02:4D:48:00:00:CC"
+      },
+      "file": "checklists/MH-ASW-02-STIG-Checklists-SIMULATED.ckl",
+      "benchmarks": [
+        "Cisco_IOS_XE_Switch_NDM_STIG",
+        "Cisco_IOS_XE_Switch_L2S_STIG"
+      ],
+      "counts": {
+        "Open": 36,
+        "Not_Reviewed": 7,
+        "NotAFinding": 14,
+        "Not_Applicable": 7
+      },
+      "checks": 64,
+      "sha256": "0cd567b4b99461ce45aeb566dab52eda57dabe53a599267d869c32737fc6fbc7"
+    },
+    {
+      "asset": {
+        "name": "MH-AP-01",
+        "type": "Wireless access point",
+        "vlan": "21",
+        "model": "Ubiquiti UniFi U6 Pro",
+        "os": "UniFi AP 6.6.65",
+        "ip": "192.168.1.21",
+        "mac": "02:4D:48:00:00:CD"
+      },
+      "file": "checklists/MH-AP-01-STIG-Checklists-SIMULATED.ckl",
+      "benchmarks": [
+        "Network_Device_Management_SRG"
+      ],
+      "counts": {
+        "Open": 27,
+        "Not_Reviewed": 63,
+        "NotAFinding": 8,
+        "Not_Applicable": 1
+      },
+      "checks": 99,
+      "sha256": "a0d8d2d52685528e2f49afce7fc4c0951388d76ee37e5b7b43961a7fe2485f6d"
+    },
+    {
+      "asset": {
+        "name": "MH-APP-01",
+        "type": "Matching application server",
+        "vlan": "50",
+        "model": "Hosting provider General-purpose VM",
+        "os": "Ubuntu Server 24.04.1 LTS",
+        "ip": "10.40.0.10",
+        "mac": "02:4D:48:00:01:2D"
+      },
+      "file": "checklists/MH-APP-01-STIG-Checklists-SIMULATED.ckl",
+      "benchmarks": [
+        "CAN_Ubuntu_24-04_STIG",
+        "F5_NGINX_STIG",
+        "Application_Security_Development_STIG"
+      ],
+      "counts": {
+        "NotAFinding": 156,
+        "Open": 32,
+        "Not_Reviewed": 318,
+        "Not_Applicable": 7
+      },
+      "checks": 513,
+      "sha256": "267898d8e5a13d66789df56212cbd42cc669cbc1e14388e66dfe1cdabdaf2ce6"
+    },
+    {
+      "asset": {
+        "name": "MH-DB-01",
+        "type": "Database server",
+        "vlan": "50",
+        "model": "Hosting provider General-purpose VM",
+        "os": "Ubuntu Server 24.04.1 LTS",
+        "ip": "10.40.0.20",
+        "mac": "02:4D:48:00:01:2E"
+      },
+      "file": "checklists/MH-DB-01-STIG-Checklists-SIMULATED.ckl",
+      "benchmarks": [
+        "CAN_Ubuntu_24-04_STIG",
+        "Database_Generic"
+      ],
+      "counts": {
+        "NotAFinding": 149,
+        "Open": 25,
+        "Not_Reviewed": 158,
+        "Not_Applicable": 5
+      },
+      "checks": 337,
+      "sha256": "62251e7df1230f0fffc50f2a62c414d28f6cbb14138e5660dddc802ff4e78971"
+    }
+  ],
+  "total_counts": {
+    "Not_Reviewed": 1417,
+    "NotAFinding": 2722,
+    "Open": 483,
+    "Not_Applicable": 129
+  },
+  "total_checks": 4751,
+  "backup_gap": {
+    "name": "MH-BKP-01",
+    "type": "Backup system",
+    "vlan": "50",
+    "model": "Hosting provider Managed backup repository",
+    "os": "Provider-managed",
+    "ip": "10.40.0.30",
+    "mac": "N/A"
+  },
+  "validation": "XML parsed; source rule count, IDs, severities, check text and fix text verified; no live application import test."
+}

@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000">
+<defs>
+  <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+    <path d="M0,0 L0,6 L9,3 z" fill="#234B78"/>
+  </marker>
+</defs>
+<rect x="0" y="0" width="1600" height="1000" rx="0" ry="0" fill="#f7fafc" stroke="#f7fafc" stroke-width="0"/>
+<text x="40" y="45" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="700" fill="#163A59" text-anchor="start">M.H. Ltd. — Editable Network Topology and IP Space Map</text>
+<text x="40" y="72" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#506B84" text-anchor="start">Young-company style addressing: functional, but not fully standardized</text>
+<rect x="50" y="110" width="180" height="110" rx="14" ry="14" fill="#FFF6E8" stroke="#C68A2F" stroke-width="2"/>
+<text x="66" y="138" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#123B5C" text-anchor="start">Internet</text>
+<text x="66" y="162" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="400" fill="#43627f" text-anchor="start">ISP / public connectivity</text>
+<text x="70" y="150" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#6A4A14" text-anchor="start">Public Internet</text>
+<text x="70" y="172" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#6A4A14" text-anchor="start">Remote users via SSL-VPN</text>
+<rect x="290" y="100" width="230" height="130" rx="14" ry="14" fill="#EAF3FE" stroke="#2B6CB0" stroke-width="2"/>
+<text x="306" y="128" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#123B5C" text-anchor="start">MH-FW-01</text>
+<text x="306" y="152" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="400" fill="#43627f" text-anchor="start">Firewall / VPN Gateway</text>
+<text x="310" y="145" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#163A59" text-anchor="start">Fortinet FortiGate 60F</text>
+<text x="310" y="167" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#163A59" text-anchor="start">Mgmt VLAN 20</text>
+<text x="310" y="189" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#163A59" text-anchor="start">10.20.0.1</text>
+<text x="310" y="211" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#163A59" text-anchor="start">User gateway: 10.20.10.1</text>
+<line x1="230" y1="165" x2="290" y2="165" stroke="#234B78" stroke-width="4" marker-end="url(#arrow)"/>
+<rect x="610" y="105" width="220" height="120" rx="14" ry="14" fill="#EAF7EF" stroke="#2F855A" stroke-width="2"/>
+<text x="626" y="133" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#123B5C" text-anchor="start">MH-CSW-01</text>
+<text x="626" y="157" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="400" fill="#43627f" text-anchor="start">Core Switch</text>
+<text x="630" y="145" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#184C35" text-anchor="start">Cisco Catalyst C9200L-24P-4G</text>
+<text x="630" y="167" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#184C35" text-anchor="start">Mgmt VLAN 20</text>
+<text x="630" y="189" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#184C35" text-anchor="start">10.20.0.11</text>
+<line x1="520" y1="165" x2="610" y2="165" stroke="#234B78" stroke-width="4" marker-end="url(#arrow)"/>
+<rect x="910" y="70" width="230" height="110" rx="14" ry="14" fill="#EAF7EF" stroke="#2F855A" stroke-width="2"/>
+<text x="926" y="98" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#123B5C" text-anchor="start">MH-ASW-01</text>
+<text x="926" y="122" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="400" fill="#43627f" text-anchor="start">Access Switch</text>
+<text x="930" y="105" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#184C35" text-anchor="start">Cisco C9200L-48P-4G</text>
+<text x="930" y="127" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#184C35" text-anchor="start">10.20.0.12</text>
+<rect x="910" y="205" width="230" height="110" rx="14" ry="14" fill="#EAF7EF" stroke="#2F855A" stroke-width="2"/>
+<text x="926" y="233" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#123B5C" text-anchor="start">MH-ASW-02</text>
+<text x="926" y="257" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="400" fill="#43627f" text-anchor="start">Access Switch</text>
+<text x="930" y="240" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#184C35" text-anchor="start">Cisco C9200L-48P-4G</text>
+<text x="930" y="262" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#184C35" text-anchor="start">10.20.0.13</text>
+<line x1="830" y1="165" x2="910" y2="125" stroke="#234B78" stroke-width="3" marker-end="url(#arrow)"/>
+<line x1="830" y1="165" x2="910" y2="260" stroke="#234B78" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="1220" y="55" width="310" height="135" rx="14" ry="14" fill="#F4EEFF" stroke="#6B46C1" stroke-width="2"/>
+<text x="1236" y="83" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#123B5C" text-anchor="start">Wireless Access Points</text>
+<text x="1236" y="107" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="400" fill="#43627f" text-anchor="start">Managed from a legacy AP subnet</text>
+<text x="1240" y="95" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#4A2F8A" text-anchor="start">MH-AP-01  192.168.1.21</text>
+<text x="1240" y="117" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#4A2F8A" text-anchor="start">MH-AP-02  192.168.1.22</text>
+<text x="1240" y="139" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#4A2F8A" text-anchor="start">MH-AP-03  192.168.1.23</text>
+<text x="1240" y="161" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#4A2F8A" text-anchor="start">Legacy AP Mgmt VLAN 21</text>
+<line x1="1140" y1="125" x2="1220" y2="122" stroke="#234B78" stroke-width="3" marker-end="url(#arrow)"/>
+<line x1="1140" y1="260" x2="1220" y2="122" stroke="#234B78" stroke-width="3" stroke-dasharray="6 6" marker-end="url(#arrow)"/>
+<rect x="980" y="390" width="520" height="180" rx="14" ry="14" fill="#EDF6FF" stroke="#2C5282" stroke-width="2"/>
+<text x="996" y="418" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#123B5C" text-anchor="start">User Devices — VLAN 10 Staff LAN</text>
+<text x="996" y="442" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="400" fill="#43627f" text-anchor="start">10.20.10.0/24 (shared by standard users and admin workstations)</text>
+<text x="1000" y="430" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#153E75" text-anchor="start">Gateway: 10.20.10.1</text>
+<text x="1000" y="452" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#153E75" text-anchor="start">MH-ADM-01  10.20.10.11</text>
+<text x="1000" y="474" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#153E75" text-anchor="start">MH-ADM-02  10.20.10.12</text>
+<text x="1000" y="496" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#153E75" text-anchor="start">MH-LT-001 to 050  10.20.10.101–150</text>
+<text x="1000" y="518" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#153E75" text-anchor="start">Note: admin workstations share the same VLAN as normal users</text>
+<line x1="1025" y1="315" x2="1120" y2="390" stroke="#234B78" stroke-width="3" marker-end="url(#arrow)"/>
+<line x1="1025" y1="180" x2="1120" y2="390" stroke="#234B78" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="1200" y="620" width="300" height="110" rx="14" ry="14" fill="#FFF7ED" stroke="#C05621" stroke-width="2"/>
+<text x="1216" y="648" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#123B5C" text-anchor="start">Guest Wi‑Fi — VLAN 30</text>
+<text x="1216" y="672" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="400" fill="#43627f" text-anchor="start">172.16.40.0/24</text>
+<text x="1220" y="660" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#7B341E" text-anchor="start">Gateway: 172.16.40.1</text>
+<text x="1220" y="682" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#7B341E" text-anchor="start">Guest devices only</text>
+<text x="1220" y="704" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#7B341E" text-anchor="start">Not part of managed asset inventory</text>
+<line x1="1375" y1="190" x2="1375" y2="620" stroke="#C05621" stroke-width="2.5" stroke-dasharray="8 6" marker-end="url(#arrow)"/>
+<rect x="860" y="620" width="300" height="110" rx="14" ry="14" fill="#FEF2F2" stroke="#B83280" stroke-width="2"/>
+<text x="876" y="648" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#123B5C" text-anchor="start">Voice / Reserved — VLAN 40</text>
+<text x="876" y="672" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="400" fill="#43627f" text-anchor="start">10.20.30.0/24</text>
+<text x="880" y="660" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#702459" text-anchor="start">Gateway: 10.20.30.1</text>
+<text x="880" y="682" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#702459" text-anchor="start">Future VoIP rollout</text>
+<text x="880" y="704" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#702459" text-anchor="start">Minimal use today</text>
+<line x1="980" y1="315" x2="1010" y2="620" stroke="#B83280" stroke-width="2.5" stroke-dasharray="8 6" marker-end="url(#arrow)"/>
+<rect x="60" y="340" width="360" height="240" rx="14" ry="14" fill="#F0FFF4" stroke="#2F855A" stroke-width="2"/>
+<text x="76" y="368" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#123B5C" text-anchor="start">Provider‑Hosted Environment — VLAN 50</text>
+<text x="76" y="392" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="400" fill="#43627f" text-anchor="start">10.40.0.0/24</text>
+<text x="80" y="380" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#1C4532" text-anchor="start">Logical provider-side gateway: 10.40.0.1</text>
+<text x="80" y="402" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#1C4532" text-anchor="start">MH-APP-01  Matching app server  10.40.0.10</text>
+<text x="80" y="424" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#1C4532" text-anchor="start">MH-DB-01   Database server       10.40.0.20</text>
+<text x="80" y="446" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#1C4532" text-anchor="start">MH-BKP-01  Backup service        10.40.0.30</text>
+<text x="80" y="468" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#1C4532" text-anchor="start">Hosted separately from office LAN</text>
+<line x1="405" y1="230" x2="405" y2="340" stroke="#2F855A" stroke-width="3" marker-end="url(#arrow)"/>
+<text x="430" y="290" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#2F855A" text-anchor="start">IPsec / provider link</text>
+<rect x="60" y="640" width="360" height="180" rx="14" ry="14" fill="#FAF5FF" stroke="#805AD5" stroke-width="2"/>
+<text x="76" y="668" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#123B5C" text-anchor="start">Cloud SaaS / Logical Services</text>
+<text x="76" y="692" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="400" fill="#43627f" text-anchor="start">No customer-controlled IP or MAC</text>
+<text x="80" y="680" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#553C9A" text-anchor="start">MH-ID-01   Microsoft Entra ID</text>
+<text x="80" y="702" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#553C9A" text-anchor="start">MH-COL-01  Microsoft 365</text>
+<text x="80" y="724" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#553C9A" text-anchor="start">MH-SEC-01  Intune + Defender for Business</text>
+<text x="80" y="746" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#553C9A" text-anchor="start">MH-EXT-01  Subscription billing service</text>
+<rect x="500" y="760" width="980" height="180" rx="14" ry="14" fill="#FFFFFF" stroke="#718096" stroke-width="2"/>
+<text x="516" y="788" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#123B5C" text-anchor="start">IP Space Separation Summary</text>
+<text x="516" y="812" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="400" fill="#43627f" text-anchor="start">Shown here because the addressing plan is intentionally uneven</text>
+<text x="525" y="800" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#1A202C" text-anchor="start">VLAN 20  |  10.20.0.0/27    |  Network management (firewall, switches)</text>
+<text x="525" y="824" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#1A202C" text-anchor="start">VLAN 10  |  10.20.10.0/24   |  Staff LAN (employee laptops + admin workstations)</text>
+<text x="525" y="848" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#1A202C" text-anchor="start">VLAN 21  |  192.168.1.0/24  |  Legacy AP management range</text>
+<text x="525" y="872" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#1A202C" text-anchor="start">VLAN 30  |  172.16.40.0/24  |  Guest Wi‑Fi</text>
+<text x="525" y="896" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#1A202C" text-anchor="start">VLAN 40  |  10.20.30.0/24   |  Voice / reserved</text>
+<text x="525" y="920" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#1A202C" text-anchor="start">VLAN 50  |  10.40.0.0/24    |  Provider-hosted servers</text>
+<text x="525" y="930" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#4A5568" text-anchor="start">Why it looks messy: ranges were added over time as the company grew; APs were never renumbered, and user/admin segmentation is incomplete.</text>
+</svg>

@@ -1,0 +1,690 @@
+~~~~~~~ Unclassified ~~~~~~
+"Benchmark Name","Benchmark ID","Version","Group ID","Severity","Rule ID","STIG ID","Classification","Asset Posture","SRG ID","Rule Title","Fix Text","Discussion","CCIs","Legacy IDs","Check Content","Check Content Ref","IA Controls","Weight","False Positives","False Negatives","Documentable","Security Override Guidance","Potential Impacts","Third Party Tools","Responsibility","Mitigations","Mitigation Control","Status","Comments","Finding Details","Severity Override","Severity Override Reason","FQDN","IP Address","MAC Address","Host Name","Technology Area","Release Info"
+"Microsoft Windows 11","Microsoft_Windows_11_STIG","2","V-253470","medium","SV-253470r1268228","WN11-SO-000251","Unclass",,"","Windows 11 must use multifactor authentication for local and network access to privileged and nonprivileged accounts.","For nondomain joined systems, configuring Windows Hello for sign-on options would be suggested based on the organization's needs and capabilities.","Without the use of multifactor authentication, the ease of access to privileged and nonprivileged functions is greatly increased. 
+
+All domain accounts must be enabled for multifactor authentication with the exception of local emergency accounts. 
+
+Multifactor authentication requires using two or more factors to achieve authentication.
+
+Factors include: 
+
+1) Something a user knows (e.g., password/PIN);
+
+2) Something a user has (e.g., cryptographic identification device, token); and
+
+3) Something a user is (e.g., biometric).
+
+A privileged account is defined as an information system account with authorizations of a privileged user.
+
+Network access is defined as access to an information system by a user (or a process acting on behalf of a user) communicating through a network (e.g., local area network, wide area network, or the internet).
+
+Local access is defined as access to an organizational information system by a user (or process acting on behalf of a user) communicating through a direct connection without the use of a network.
+
+The DoW CAC with DoW-approved PKI is an example of multifactor authentication.
+
+Satisfies: SRG-OS-000106-GPOS-00053, SRG-OS-000107-GPOS-00054, SRG-OS-000108-GPOS-00055","CCI-000765
+Implement multifactor authentication for access to privileged accounts.
+NIST SP 800-53::IA-2 (1)
+NIST SP 800-53A::IA-2 (1).1
+NIST SP 800-53 Revision 4::IA-2 (1)
+NIST SP 800-53 Revision 5::IA-2 (1)
+","","If the system is not a member of a domain, this is Not Applicable.
+
+If all of the following settings exist and are populated, this is not a finding.
+
+\HKLM\SOFTWARE\Microsoft\Cryptography\Calais\Readers
+\HKLM\SOFTWARE\Microsoft\Cryptography\Calais\SmartCards","Microsoft_Windows_11__STIG.xml:","","10.0","","","false","","","","","","","Not Reviewed","Confirm applicability; Entra ID alone does not establish this check.","Domain membership and smart-card authentication path not established.",,,"","10.20.10.105","02:4D:48:00:00:05","MH-LT-005","Windows","Release: 11 Benchmark Date: 30 Sep 2026"
+"Microsoft Windows PAW","Windows_PAW_STIG","3","V-243457","medium","SV-243457r1015765","WPAW-00-001600","Unclass",,"","The Windows PAW must be configured to enforce two-factor authentication and use Active Directory for authentication management.","In Active Directory, configure group policy to enable either smart card or another DOD-approved two-factor authentication method for all PAWs.
+
+- Go to Computer Configuration >> Windows Settings >> Security Settings >> Local Policies >> Security Options.
+- Set ""Interactive logon: Require Windows Hello for Business or smart card"" to ""Enabled"".","Due to the highly privileged functions of a PAW, a high level of trust must be implemented for access to the PAW, including nonrepudiation of the user session. One-factor authentication, including username and password and shared administrator accounts, does not provide adequate assurance.","CCI-000765
+Implement multifactor authentication for access to privileged accounts.
+NIST SP 800-53::IA-2 (1)
+NIST SP 800-53A::IA-2 (1).1
+NIST SP 800-53 Revision 4::IA-2 (1)
+NIST SP 800-53 Revision 5::IA-2 (1)
+CCI-000767
+The information system implements multifactor authentication for local access to privileged accounts.
+NIST SP 800-53::IA-2 (3)
+NIST SP 800-53A::IA-2 (3).1
+NIST SP 800-53 Revision 4::IA-2 (3)
+","","Review the configuration on the PAW.
+
+Verify group policy is configured to enable either smart card or another DOD-approved two-factor authentication method for site PAWs.
+
+- In Active Directory, go to Computer Configuration >> Windows Settings >> Security Settings >> Local Policies >> Security Options.
+- Verify ""Interactive logon: Require Windows Hello for Business or smart card"" is set to ""Enabled"".
+
+If group policy is not configured to enable either smart card or another DOD-approved two-factor authentication method, this is a finding.","Microsoft_Windows_PAW_STIG.xml:","","10.0","","","false","","","","","","","Not Reviewed","Need approved PAW design; inventory lists Entra ID, not Active Directory.","PAW tiering, identity or governance requirement not verified.",,,"","10.20.10.105","02:4D:48:00:00:05","MH-LT-005","Windows","Release: 3 Benchmark Date: 01 Apr 2026"
+"Microsoft Windows 11","Microsoft_Windows_11_STIG","2","V-253470","medium","SV-253470r1268228","WN11-SO-000251","Unclass",,"","Windows 11 must use multifactor authentication for local and network access to privileged and nonprivileged accounts.","For nondomain joined systems, configuring Windows Hello for sign-on options would be suggested based on the organization's needs and capabilities.","Without the use of multifactor authentication, the ease of access to privileged and nonprivileged functions is greatly increased. 
+
+All domain accounts must be enabled for multifactor authentication with the exception of local emergency accounts. 
+
+Multifactor authentication requires using two or more factors to achieve authentication.
+
+Factors include: 
+
+1) Something a user knows (e.g., password/PIN);
+
+2) Something a user has (e.g., cryptographic identification device, token); and
+
+3) Something a user is (e.g., biometric).
+
+A privileged account is defined as an information system account with authorizations of a privileged user.
+
+Network access is defined as access to an information system by a user (or a process acting on behalf of a user) communicating through a network (e.g., local area network, wide area network, or the internet).
+
+Local access is defined as access to an organizational information system by a user (or process acting on behalf of a user) communicating through a direct connection without the use of a network.
+
+The DoW CAC with DoW-approved PKI is an example of multifactor authentication.
+
+Satisfies: SRG-OS-000106-GPOS-00053, SRG-OS-000107-GPOS-00054, SRG-OS-000108-GPOS-00055","CCI-000765
+Implement multifactor authentication for access to privileged accounts.
+NIST SP 800-53::IA-2 (1)
+NIST SP 800-53A::IA-2 (1).1
+NIST SP 800-53 Revision 4::IA-2 (1)
+NIST SP 800-53 Revision 5::IA-2 (1)
+","","If the system is not a member of a domain, this is Not Applicable.
+
+If all of the following settings exist and are populated, this is not a finding.
+
+\HKLM\SOFTWARE\Microsoft\Cryptography\Calais\Readers
+\HKLM\SOFTWARE\Microsoft\Cryptography\Calais\SmartCards","Microsoft_Windows_11__STIG.xml:","","10.0","","","false","","","","","","","Not Reviewed","Confirm applicability; Entra ID alone does not establish this check.","Domain membership and smart-card authentication path not established.",,,"","10.20.10.105","02:4D:48:00:00:05","MH-LT-005","Windows","Release: 11 Benchmark Date: 30 Sep 2026"
+"Microsoft Windows PAW","Windows_PAW_STIG","3","V-243457","medium","SV-243457r1015765","WPAW-00-001600","Unclass",,"","The Windows PAW must be configured to enforce two-factor authentication and use Active Directory for authentication management.","In Active Directory, configure group policy to enable either smart card or another DOD-approved two-factor authentication method for all PAWs.
+
+- Go to Computer Configuration >> Windows Settings >> Security Settings >> Local Policies >> Security Options.
+- Set ""Interactive logon: Require Windows Hello for Business or smart card"" to ""Enabled"".","Due to the highly privileged functions of a PAW, a high level of trust must be implemented for access to the PAW, including nonrepudiation of the user session. One-factor authentication, including username and password and shared administrator accounts, does not provide adequate assurance.","CCI-000765
+Implement multifactor authentication for access to privileged accounts.
+NIST SP 800-53::IA-2 (1)
+NIST SP 800-53A::IA-2 (1).1
+NIST SP 800-53 Revision 4::IA-2 (1)
+NIST SP 800-53 Revision 5::IA-2 (1)
+CCI-000767
+The information system implements multifactor authentication for local access to privileged accounts.
+NIST SP 800-53::IA-2 (3)
+NIST SP 800-53A::IA-2 (3).1
+NIST SP 800-53 Revision 4::IA-2 (3)
+","","Review the configuration on the PAW.
+
+Verify group policy is configured to enable either smart card or another DOD-approved two-factor authentication method for site PAWs.
+
+- In Active Directory, go to Computer Configuration >> Windows Settings >> Security Settings >> Local Policies >> Security Options.
+- Verify ""Interactive logon: Require Windows Hello for Business or smart card"" is set to ""Enabled"".
+
+If group policy is not configured to enable either smart card or another DOD-approved two-factor authentication method, this is a finding.","Microsoft_Windows_PAW_STIG.xml:","","10.0","","","false","","","","","","","Not Reviewed","Need approved PAW design; inventory lists Entra ID, not Active Directory.","PAW tiering, identity or governance requirement not verified.",,,"","10.20.10.105","02:4D:48:00:00:05","MH-LT-005","Windows","Release: 3 Benchmark Date: 01 Apr 2026"
+"Canonical Ubuntu 24.04 LTS","CAN_Ubuntu_24-04_STIG","1","V-270662","medium","SV-270662r1261510","UBTU-24-100650","Unclass",,"","Ubuntu 24.04 LTS must have the ""SSSD"" package installed.","Install the sssd.service and the required pam packages with the following commands: 
+ 
+$ sudo apt install -y sssd
+
+$ sudo apt install -y libpam-sss
+
+$ sudo apt install -y libnss-sss","Without the use of multifactor authentication, the ease of access to privileged functions is greatly increased. 
+ 
+Multifactor authentication requires using two or more factors to achieve authentication. 
+ 
+Factors include:  
+1) Something a user knows (e.g., password/PIN); 
+2) Something a user has (e.g., cryptographic identification device, token); and 
+3) Something a user is (e.g., biometric). 
+ 
+A privileged account is defined as an information system account with authorizations of a privileged user. 
+ 
+Network access is defined as access to an information system by a user (or a process acting on behalf of a user) communicating through a network (e.g., local area network, wide area network, or the internet). 
+ 
+The DoW common access card (CAC) with DoW-approved PKI is an example of multifactor authentication.
+
+Satisfies: SRG-OS-000705-GPOS-00150, SRG-OS-000105-GPOS-00052, SRG-OS-000106-GPOS-00053, SRG-OS-000107-GPOS-00054, SRG-OS-000108-GPOS-00055, SRG-OS-000375-GPOS-00160","CCI-004046
+Implement multi-factor authentication for local; network; and/or remote access to privileged accounts; and/or non-privileged accounts such that one of the factors is provided by a device separate from the system gaining access.
+NIST SP 800-53 Revision 5::IA-2 (6) (a)
+CCI-004047
+Implement multi-factor authentication for local; network; and/or remote access to privileged accounts; and/or non-privileged accounts such that the device meets organization-defined strength of mechanism requirements.
+NIST SP 800-53 Revision 5::IA-2 (6) (b)
+CCI-000765
+Implement multifactor authentication for access to privileged accounts.
+NIST SP 800-53::IA-2 (1)
+NIST SP 800-53A::IA-2 (1).1
+NIST SP 800-53 Revision 4::IA-2 (1)
+NIST SP 800-53 Revision 5::IA-2 (1)
+CCI-000766
+Implement multifactor authentication for access to non-privileged accounts.
+NIST SP 800-53::IA-2 (2)
+NIST SP 800-53A::IA-2 (2).1
+NIST SP 800-53 Revision 4::IA-2 (2)
+NIST SP 800-53 Revision 5::IA-2 (2)
+","","Verify Ubuntu 24.04 LTS has the packages required for multifactor authentication installed with the following command:
+
+$ dpkg -l | grep sssd
+ii  sssd     2.9.4-1.1ubuntu6.1     amd64     System Security Services Daemon -- metapackage
+ii  sssd-ad     2.9.4-1.1ubuntu6.1     amd64     System Security Services Daemon -- Active Directory back end
+ii  sssd-ad-common     2.9.4-1.1ubuntu6.1     amd64     System Security Services Daemon -- PAC responder
+ii  sssd-common     2.9.4-1.1ubuntu6.1     amd64     System Security Services Daemon -- common files
+ii  sssd-ipa     2.9.4-1.1ubuntu6.1     amd64     System Security Services Daemon -- IPA back end
+ii  sssd-krb5     2.9.4-1.1ubuntu6.1     amd64     System Security Services Daemon -- Kerberos back end
+ii  sssd-krb5-common     2.9.4-1.1ubuntu6.1     amd64     System Security Services Daemon -- Kerberos helpers
+ii  sssd-ldap     2.9.4-1.1ubuntu6.1     amd64     System Security Services Daemon -- LDAP back end
+ii  sssd-proxy     2.9.4-1.1ubuntu6.1     amd64     System Security Services Daemon -- proxy back end
+
+If the ""sssd"" package is not installed, this is a finding. The additional sssd components listed by the command may differ from configuration to configuration.  
+
+Ensure that ""libpam-sss"" (the PAM integration module for SSSD) is installed with the following command:
+
+$ dpkg -l | grep libpam-sss
+i  libpam-sss:amd64     2.9.4-1.1ubuntu6.1     amd64     Pam module for the System Security Services Daemon
+
+Ensure that ""libnss-sss"" (the NSS module for retrieving user and group information) is installed with the following command:
+
+$ dpkg -l | grep libnss-sss
+ii  libnss-sss:amd64     2.9.4-1.1ubuntu6.1      amd64     Nss library for the System Security Services Daemon","Canonical_Ubuntu_24.04_LTS_STIG.xml:","","10.0","","","false","","","","","","","Not Reviewed","Verify actual access path and rule applicability; no MFA failure inferred.","SSSD/PIV authentication path not established. Provider privileged MFA is a contractual requirement.",,,"","10.20.10.105","02:4D:48:00:00:05","MH-LT-005","Windows","Release: 7 Benchmark Date: 30 Sep 2026"
+"Canonical Ubuntu 24.04 LTS","CAN_Ubuntu_24-04_STIG","1","V-270663","medium","SV-270663r1261511","UBTU-24-100660","Unclass",,"","Ubuntu 24.04 LTS must use the ""SSSD"" package for multifactor authentication services.","Enable the ""sssd.service to start automatically on reboot with the following command: 
+ 
+$ sudo systemctl enable sssd.service 
+ 
+ensure the ""sssd"" service is running 
+ 
+$ sudo systemctl start sssd.service","Without the use of multifactor authentication, the ease of access to privileged functions is greatly increased. 
+ 
+Multifactor authentication requires using two or more factors to achieve authentication. 
+ 
+Factors include:  
+1) Something a user knows (e.g., password/PIN); 
+2) Something a user has (e.g., cryptographic identification device, token); and 
+3) Something a user is (e.g., biometric). 
+ 
+A privileged account is defined as an information system account with authorizations of a privileged user. 
+ 
+Network access is defined as access to an information system by a user (or a process acting on behalf of a user) communicating through a network (e.g., local area network, wide area network, or the internet). 
+ 
+The DoW common access card (CAC) with DoW-approved PKI is an example of multifactor authentication.
+
+Satisfies: SRG-OS-000705-GPOS-00150, SRG-OS-000105-GPOS-00052, SRG-OS-000106-GPOS-00053, SRG-OS-000107-GPOS-00054, SRG-OS-000108-GPOS-00055, SRG-OS-000375-GPOS-00160","CCI-004046
+Implement multi-factor authentication for local; network; and/or remote access to privileged accounts; and/or non-privileged accounts such that one of the factors is provided by a device separate from the system gaining access.
+NIST SP 800-53 Revision 5::IA-2 (6) (a)
+CCI-004047
+Implement multi-factor authentication for local; network; and/or remote access to privileged accounts; and/or non-privileged accounts such that the device meets organization-defined strength of mechanism requirements.
+NIST SP 800-53 Revision 5::IA-2 (6) (b)
+CCI-000765
+Implement multifactor authentication for access to privileged accounts.
+NIST SP 800-53::IA-2 (1)
+NIST SP 800-53A::IA-2 (1).1
+NIST SP 800-53 Revision 4::IA-2 (1)
+NIST SP 800-53 Revision 5::IA-2 (1)
+CCI-000766
+Implement multifactor authentication for access to non-privileged accounts.
+NIST SP 800-53::IA-2 (2)
+NIST SP 800-53A::IA-2 (2).1
+NIST SP 800-53 Revision 4::IA-2 (2)
+NIST SP 800-53 Revision 5::IA-2 (2)
+","","Verify the ""sssd.service"" is enabled and active with the following commands: 
+ 
+$ sudo systemctl is-enabled sssd
+enabled
+
+$ sudo systemctl is-active sssd
+active
+
+If ""sssd.service"" is not active or enabled, this is a finding.","Canonical_Ubuntu_24.04_LTS_STIG.xml:","","10.0","","","false","","","","","","","Not Reviewed","Verify actual access path and rule applicability; no MFA failure inferred.","SSSD/PIV authentication path not established. Provider privileged MFA is a contractual requirement.",,,"","10.20.10.105","02:4D:48:00:00:05","MH-LT-005","Windows","Release: 7 Benchmark Date: 30 Sep 2026"
+"Canonical Ubuntu 24.04 LTS","CAN_Ubuntu_24-04_STIG","1","V-270721","medium","SV-270721r1268228","UBTU-24-400020","Unclass",,"","Ubuntu 24.04 LTS must implement smart card logins for multifactor authentication for local and network access to privileged and nonprivileged accounts.","Configure Ubuntu 24.04 LTS to use multifactor authentication for access to accounts. 
+ 
+Add or update ""pam_pkcs11.so"" in ""/etc/pam.d/common-auth"" to match the following line: 
+ 
+auth    [success=2 default=ignore] pam_pkcs11.so","Without the use of multifactor authentication, the ease of access to privileged functions is greatly increased. 
+ 
+Multifactor authentication requires using two or more factors to achieve authentication. 
+ 
+Factors include:  
+1) Something a user knows (e.g., password/PIN); 
+2) Something a user has (e.g., cryptographic identification device, token); and 
+3) Something a user is (e.g., biometric). 
+ 
+A privileged account is defined as an information system account with authorizations of a privileged user. 
+ 
+Network access is defined as access to an information system by a user (or a process acting on behalf of a user) communicating through a network (e.g., local area network, wide area network, or the internet). 
+ 
+The DoW common access card (CAC) with DoW-approved PKI is an example of multifactor authentication.
+
+Satisfies: SRG-OS-000105-GPOS-00052, SRG-OS-000107-GPOS-00054, SRG-OS-000106-GPOS-00053, SRG-OS-000108-GPOS-00055","CCI-000765
+Implement multifactor authentication for access to privileged accounts.
+NIST SP 800-53::IA-2 (1)
+NIST SP 800-53A::IA-2 (1).1
+NIST SP 800-53 Revision 4::IA-2 (1)
+NIST SP 800-53 Revision 5::IA-2 (1)
+CCI-000766
+Implement multifactor authentication for access to non-privileged accounts.
+NIST SP 800-53::IA-2 (2)
+NIST SP 800-53A::IA-2 (2).1
+NIST SP 800-53 Revision 4::IA-2 (2)
+NIST SP 800-53 Revision 5::IA-2 (2)
+","","Verify that the ""pam_pkcs11.so"" module is configured with the following command:
+
+$ grep -r pam_pkcs11.so /etc/pam.d/common-auth
+auth    [success=2 default=ignore] pam_pkcs11.so
+
+If the module is not configured, is missing, or commented out, this is a finding.","Canonical_Ubuntu_24.04_LTS_STIG.xml:","","10.0","","","false","","","","","","","Not Reviewed","Verify actual access path and rule applicability; no MFA failure inferred.","SSSD/PIV authentication path not established. Provider privileged MFA is a contractual requirement.",,,"","10.20.10.105","02:4D:48:00:00:05","MH-LT-005","Windows","Release: 7 Benchmark Date: 30 Sep 2026"
+"Canonical Ubuntu 24.04 LTS","CAN_Ubuntu_24-04_STIG","1","V-270722","medium","SV-270722r1268228","UBTU-24-400030","Unclass",,"","Ubuntu 24.04 LTS must implement smart card logins for multifactor authentication for local and network access to privileged and nonprivileged accounts over SSH.","Configure Ubuntu 24.04 LTS to use multifactor authentication for access to accounts. 
+ 
+Set the sshd option ""PubkeyAuthentication"" to ""yes"" in the ""/etc/ssh/sshd_config"" file.
+
+PubkeyAuthentication yes","Without the use of multifactor authentication, the ease of access to privileged functions is greatly increased. 
+ 
+Multifactor authentication requires using two or more factors to achieve authentication. 
+ 
+Factors include:  
+1) Something a user knows (e.g., password/PIN); 
+2) Something a user has (e.g., cryptographic identification device, token); and 
+3) Something a user is (e.g., biometric). 
+ 
+A privileged account is defined as an information system account with authorizations of a privileged user. 
+ 
+Network access is defined as access to an information system by a user (or a process acting on behalf of a user) communicating through a network (e.g., local area network, wide area network, or the internet). 
+ 
+The DoW common access card (CAC) with DoW-approved PKI is an example of multifactor authentication.
+
+Satisfies: SRG-OS-000105-GPOS-00052, SRG-OS-000107-GPOS-00054, SRG-OS-000106-GPOS-00053, SRG-OS-000108-GPOS-00055","CCI-000765
+Implement multifactor authentication for access to privileged accounts.
+NIST SP 800-53::IA-2 (1)
+NIST SP 800-53A::IA-2 (1).1
+NIST SP 800-53 Revision 4::IA-2 (1)
+NIST SP 800-53 Revision 5::IA-2 (1)
+CCI-000766
+Implement multifactor authentication for access to non-privileged accounts.
+NIST SP 800-53::IA-2 (2)
+NIST SP 800-53A::IA-2 (2).1
+NIST SP 800-53 Revision 4::IA-2 (2)
+NIST SP 800-53 Revision 5::IA-2 (2)
+","","Verify the sshd daemon allows public key authentication with the following command:
+ 
+$ sudo grep -r ^PubkeyAuthentication /etc/ssh/sshd_config*
+/etc/ssh/sshd_config:PubkeyAuthentication yes
+
+If ""PubkeyAuthentication"" is not set to ""yes"", is commented out, is missing, or conflicting results are returned, this is a finding.","Canonical_Ubuntu_24.04_LTS_STIG.xml:","","10.0","","","false","","","","","","","Not Reviewed","Verify actual access path and rule applicability; no MFA failure inferred.","SSSD/PIV authentication path not established. Provider privileged MFA is a contractual requirement.",,,"","10.20.10.105","02:4D:48:00:00:05","MH-LT-005","Windows","Release: 7 Benchmark Date: 30 Sep 2026"
+"Application Security and Development","Application_Security_Development_STIG","6","V-222527","medium","SV-222527r1015693","APSC-DV-001590","Unclass",,"","The application must use multifactor (Alt. Token) authentication for local access to privileged accounts.","Configure the application to only use Alt. Tokens when locally accessing privileged application accounts.","Multifactor authentication (MFA) requires using two or more factors to achieve authentication and access.
+
+Factors include:
+(i) something a user knows (e.g., password/PIN);
+(ii) something a user has (e.g., cryptographic identification device, token); or
+(iii) something a user is (e.g., biometric).
+
+MFA decreases the attack surface by virtue of the fact that attackers must obtain two factors, a physical token or a biometric and a PIN, in order to authenticate. It is not enough to simply steal a user's password to obtain access. 
+
+A privileged account is defined as an information system account with authorizations of a privileged user.
+
+An Alt. Token is a separate CAC or token used specifically for administrative account access and serves as a separate identifier much like a separate user account.
+
+Local access is defined as access to an organizational information system by a user (or process acting on behalf of a user) communicating through a direct connection without the use of a network.","CCI-000765
+Implement multifactor authentication for access to privileged accounts.
+NIST SP 800-53::IA-2 (1)
+NIST SP 800-53A::IA-2 (1).1
+NIST SP 800-53 Revision 4::IA-2 (1)
+NIST SP 800-53 Revision 5::IA-2 (1)
+CCI-000767
+The information system implements multifactor authentication for local access to privileged accounts.
+NIST SP 800-53::IA-2 (3)
+NIST SP 800-53A::IA-2 (3).1
+NIST SP 800-53 Revision 4::IA-2 (3)
+","","Review the application documentation and interview the application administrator to identify application access methods.
+
+Ask the application administrator to present both their primary CAC and their Alt. Token. Ask the application administrator to log on to the application using the local application console. 
+
+Attempt to use both the CAC and Alt. Tokens to authenticate to the application.
+
+Validate the application requests the user to input their CAC PIN and that they cannot perform administrative functions.
+
+Have user log off and reauthenticate with their Alt. Token and verify they can perform administrative functions.
+
+If the application allows administrative access to the application without requiring an Alt. Token, this is a finding.","Application_Security_and_Development_STIG.xml:","","10.0","","","false","","","","","","","Not Reviewed","Review APSC-DV-001590 with application maintainer.","Not checked. Application design/test evidence needed.",,,"","10.20.10.105","02:4D:48:00:00:05","MH-LT-005","Windows","Release: 5 Benchmark Date: 30 Sep 2026"
+"Canonical Ubuntu 24.04 LTS","CAN_Ubuntu_24-04_STIG","1","V-270662","medium","SV-270662r1261510","UBTU-24-100650","Unclass",,"","Ubuntu 24.04 LTS must have the ""SSSD"" package installed.","Install the sssd.service and the required pam packages with the following commands: 
+ 
+$ sudo apt install -y sssd
+
+$ sudo apt install -y libpam-sss
+
+$ sudo apt install -y libnss-sss","Without the use of multifactor authentication, the ease of access to privileged functions is greatly increased. 
+ 
+Multifactor authentication requires using two or more factors to achieve authentication. 
+ 
+Factors include:  
+1) Something a user knows (e.g., password/PIN); 
+2) Something a user has (e.g., cryptographic identification device, token); and 
+3) Something a user is (e.g., biometric). 
+ 
+A privileged account is defined as an information system account with authorizations of a privileged user. 
+ 
+Network access is defined as access to an information system by a user (or a process acting on behalf of a user) communicating through a network (e.g., local area network, wide area network, or the internet). 
+ 
+The DoW common access card (CAC) with DoW-approved PKI is an example of multifactor authentication.
+
+Satisfies: SRG-OS-000705-GPOS-00150, SRG-OS-000105-GPOS-00052, SRG-OS-000106-GPOS-00053, SRG-OS-000107-GPOS-00054, SRG-OS-000108-GPOS-00055, SRG-OS-000375-GPOS-00160","CCI-004046
+Implement multi-factor authentication for local; network; and/or remote access to privileged accounts; and/or non-privileged accounts such that one of the factors is provided by a device separate from the system gaining access.
+NIST SP 800-53 Revision 5::IA-2 (6) (a)
+CCI-004047
+Implement multi-factor authentication for local; network; and/or remote access to privileged accounts; and/or non-privileged accounts such that the device meets organization-defined strength of mechanism requirements.
+NIST SP 800-53 Revision 5::IA-2 (6) (b)
+CCI-000765
+Implement multifactor authentication for access to privileged accounts.
+NIST SP 800-53::IA-2 (1)
+NIST SP 800-53A::IA-2 (1).1
+NIST SP 800-53 Revision 4::IA-2 (1)
+NIST SP 800-53 Revision 5::IA-2 (1)
+CCI-000766
+Implement multifactor authentication for access to non-privileged accounts.
+NIST SP 800-53::IA-2 (2)
+NIST SP 800-53A::IA-2 (2).1
+NIST SP 800-53 Revision 4::IA-2 (2)
+NIST SP 800-53 Revision 5::IA-2 (2)
+","","Verify Ubuntu 24.04 LTS has the packages required for multifactor authentication installed with the following command:
+
+$ dpkg -l | grep sssd
+ii  sssd     2.9.4-1.1ubuntu6.1     amd64     System Security Services Daemon -- metapackage
+ii  sssd-ad     2.9.4-1.1ubuntu6.1     amd64     System Security Services Daemon -- Active Directory back end
+ii  sssd-ad-common     2.9.4-1.1ubuntu6.1     amd64     System Security Services Daemon -- PAC responder
+ii  sssd-common     2.9.4-1.1ubuntu6.1     amd64     System Security Services Daemon -- common files
+ii  sssd-ipa     2.9.4-1.1ubuntu6.1     amd64     System Security Services Daemon -- IPA back end
+ii  sssd-krb5     2.9.4-1.1ubuntu6.1     amd64     System Security Services Daemon -- Kerberos back end
+ii  sssd-krb5-common     2.9.4-1.1ubuntu6.1     amd64     System Security Services Daemon -- Kerberos helpers
+ii  sssd-ldap     2.9.4-1.1ubuntu6.1     amd64     System Security Services Daemon -- LDAP back end
+ii  sssd-proxy     2.9.4-1.1ubuntu6.1     amd64     System Security Services Daemon -- proxy back end
+
+If the ""sssd"" package is not installed, this is a finding. The additional sssd components listed by the command may differ from configuration to configuration.  
+
+Ensure that ""libpam-sss"" (the PAM integration module for SSSD) is installed with the following command:
+
+$ dpkg -l | grep libpam-sss
+i  libpam-sss:amd64     2.9.4-1.1ubuntu6.1     amd64     Pam module for the System Security Services Daemon
+
+Ensure that ""libnss-sss"" (the NSS module for retrieving user and group information) is installed with the following command:
+
+$ dpkg -l | grep libnss-sss
+ii  libnss-sss:amd64     2.9.4-1.1ubuntu6.1      amd64     Nss library for the System Security Services Daemon","Canonical_Ubuntu_24.04_LTS_STIG.xml:","","10.0","","","false","","","","","","","Not Reviewed","Verify actual access path and rule applicability; no MFA failure inferred.","SSSD/PIV authentication path not established. Provider privileged MFA is a contractual requirement.",,,"","10.20.10.105","02:4D:48:00:00:05","MH-LT-005","Windows","Release: 7 Benchmark Date: 30 Sep 2026"
+"Canonical Ubuntu 24.04 LTS","CAN_Ubuntu_24-04_STIG","1","V-270663","medium","SV-270663r1261511","UBTU-24-100660","Unclass",,"","Ubuntu 24.04 LTS must use the ""SSSD"" package for multifactor authentication services.","Enable the ""sssd.service to start automatically on reboot with the following command: 
+ 
+$ sudo systemctl enable sssd.service 
+ 
+ensure the ""sssd"" service is running 
+ 
+$ sudo systemctl start sssd.service","Without the use of multifactor authentication, the ease of access to privileged functions is greatly increased. 
+ 
+Multifactor authentication requires using two or more factors to achieve authentication. 
+ 
+Factors include:  
+1) Something a user knows (e.g., password/PIN); 
+2) Something a user has (e.g., cryptographic identification device, token); and 
+3) Something a user is (e.g., biometric). 
+ 
+A privileged account is defined as an information system account with authorizations of a privileged user. 
+ 
+Network access is defined as access to an information system by a user (or a process acting on behalf of a user) communicating through a network (e.g., local area network, wide area network, or the internet). 
+ 
+The DoW common access card (CAC) with DoW-approved PKI is an example of multifactor authentication.
+
+Satisfies: SRG-OS-000705-GPOS-00150, SRG-OS-000105-GPOS-00052, SRG-OS-000106-GPOS-00053, SRG-OS-000107-GPOS-00054, SRG-OS-000108-GPOS-00055, SRG-OS-000375-GPOS-00160","CCI-004046
+Implement multi-factor authentication for local; network; and/or remote access to privileged accounts; and/or non-privileged accounts such that one of the factors is provided by a device separate from the system gaining access.
+NIST SP 800-53 Revision 5::IA-2 (6) (a)
+CCI-004047
+Implement multi-factor authentication for local; network; and/or remote access to privileged accounts; and/or non-privileged accounts such that the device meets organization-defined strength of mechanism requirements.
+NIST SP 800-53 Revision 5::IA-2 (6) (b)
+CCI-000765
+Implement multifactor authentication for access to privileged accounts.
+NIST SP 800-53::IA-2 (1)
+NIST SP 800-53A::IA-2 (1).1
+NIST SP 800-53 Revision 4::IA-2 (1)
+NIST SP 800-53 Revision 5::IA-2 (1)
+CCI-000766
+Implement multifactor authentication for access to non-privileged accounts.
+NIST SP 800-53::IA-2 (2)
+NIST SP 800-53A::IA-2 (2).1
+NIST SP 800-53 Revision 4::IA-2 (2)
+NIST SP 800-53 Revision 5::IA-2 (2)
+","","Verify the ""sssd.service"" is enabled and active with the following commands: 
+ 
+$ sudo systemctl is-enabled sssd
+enabled
+
+$ sudo systemctl is-active sssd
+active
+
+If ""sssd.service"" is not active or enabled, this is a finding.","Canonical_Ubuntu_24.04_LTS_STIG.xml:","","10.0","","","false","","","","","","","Not Reviewed","Verify actual access path and rule applicability; no MFA failure inferred.","SSSD/PIV authentication path not established. Provider privileged MFA is a contractual requirement.",,,"","10.20.10.105","02:4D:48:00:00:05","MH-LT-005","Windows","Release: 7 Benchmark Date: 30 Sep 2026"
+"Canonical Ubuntu 24.04 LTS","CAN_Ubuntu_24-04_STIG","1","V-270721","medium","SV-270721r1268228","UBTU-24-400020","Unclass",,"","Ubuntu 24.04 LTS must implement smart card logins for multifactor authentication for local and network access to privileged and nonprivileged accounts.","Configure Ubuntu 24.04 LTS to use multifactor authentication for access to accounts. 
+ 
+Add or update ""pam_pkcs11.so"" in ""/etc/pam.d/common-auth"" to match the following line: 
+ 
+auth    [success=2 default=ignore] pam_pkcs11.so","Without the use of multifactor authentication, the ease of access to privileged functions is greatly increased. 
+ 
+Multifactor authentication requires using two or more factors to achieve authentication. 
+ 
+Factors include:  
+1) Something a user knows (e.g., password/PIN); 
+2) Something a user has (e.g., cryptographic identification device, token); and 
+3) Something a user is (e.g., biometric). 
+ 
+A privileged account is defined as an information system account with authorizations of a privileged user. 
+ 
+Network access is defined as access to an information system by a user (or a process acting on behalf of a user) communicating through a network (e.g., local area network, wide area network, or the internet). 
+ 
+The DoW common access card (CAC) with DoW-approved PKI is an example of multifactor authentication.
+
+Satisfies: SRG-OS-000105-GPOS-00052, SRG-OS-000107-GPOS-00054, SRG-OS-000106-GPOS-00053, SRG-OS-000108-GPOS-00055","CCI-000765
+Implement multifactor authentication for access to privileged accounts.
+NIST SP 800-53::IA-2 (1)
+NIST SP 800-53A::IA-2 (1).1
+NIST SP 800-53 Revision 4::IA-2 (1)
+NIST SP 800-53 Revision 5::IA-2 (1)
+CCI-000766
+Implement multifactor authentication for access to non-privileged accounts.
+NIST SP 800-53::IA-2 (2)
+NIST SP 800-53A::IA-2 (2).1
+NIST SP 800-53 Revision 4::IA-2 (2)
+NIST SP 800-53 Revision 5::IA-2 (2)
+","","Verify that the ""pam_pkcs11.so"" module is configured with the following command:
+
+$ grep -r pam_pkcs11.so /etc/pam.d/common-auth
+auth    [success=2 default=ignore] pam_pkcs11.so
+
+If the module is not configured, is missing, or commented out, this is a finding.","Canonical_Ubuntu_24.04_LTS_STIG.xml:","","10.0","","","false","","","","","","","Not Reviewed","Verify actual access path and rule applicability; no MFA failure inferred.","SSSD/PIV authentication path not established. Provider privileged MFA is a contractual requirement.",,,"","10.20.10.105","02:4D:48:00:00:05","MH-LT-005","Windows","Release: 7 Benchmark Date: 30 Sep 2026"
+"Canonical Ubuntu 24.04 LTS","CAN_Ubuntu_24-04_STIG","1","V-270722","medium","SV-270722r1268228","UBTU-24-400030","Unclass",,"","Ubuntu 24.04 LTS must implement smart card logins for multifactor authentication for local and network access to privileged and nonprivileged accounts over SSH.","Configure Ubuntu 24.04 LTS to use multifactor authentication for access to accounts. 
+ 
+Set the sshd option ""PubkeyAuthentication"" to ""yes"" in the ""/etc/ssh/sshd_config"" file.
+
+PubkeyAuthentication yes","Without the use of multifactor authentication, the ease of access to privileged functions is greatly increased. 
+ 
+Multifactor authentication requires using two or more factors to achieve authentication. 
+ 
+Factors include:  
+1) Something a user knows (e.g., password/PIN); 
+2) Something a user has (e.g., cryptographic identification device, token); and 
+3) Something a user is (e.g., biometric). 
+ 
+A privileged account is defined as an information system account with authorizations of a privileged user. 
+ 
+Network access is defined as access to an information system by a user (or a process acting on behalf of a user) communicating through a network (e.g., local area network, wide area network, or the internet). 
+ 
+The DoW common access card (CAC) with DoW-approved PKI is an example of multifactor authentication.
+
+Satisfies: SRG-OS-000105-GPOS-00052, SRG-OS-000107-GPOS-00054, SRG-OS-000106-GPOS-00053, SRG-OS-000108-GPOS-00055","CCI-000765
+Implement multifactor authentication for access to privileged accounts.
+NIST SP 800-53::IA-2 (1)
+NIST SP 800-53A::IA-2 (1).1
+NIST SP 800-53 Revision 4::IA-2 (1)
+NIST SP 800-53 Revision 5::IA-2 (1)
+CCI-000766
+Implement multifactor authentication for access to non-privileged accounts.
+NIST SP 800-53::IA-2 (2)
+NIST SP 800-53A::IA-2 (2).1
+NIST SP 800-53 Revision 4::IA-2 (2)
+NIST SP 800-53 Revision 5::IA-2 (2)
+","","Verify the sshd daemon allows public key authentication with the following command:
+ 
+$ sudo grep -r ^PubkeyAuthentication /etc/ssh/sshd_config*
+/etc/ssh/sshd_config:PubkeyAuthentication yes
+
+If ""PubkeyAuthentication"" is not set to ""yes"", is commented out, is missing, or conflicting results are returned, this is a finding.","Canonical_Ubuntu_24.04_LTS_STIG.xml:","","10.0","","","false","","","","","","","Not Reviewed","Verify actual access path and rule applicability; no MFA failure inferred.","SSSD/PIV authentication path not established. Provider privileged MFA is a contractual requirement.",,,"","10.20.10.105","02:4D:48:00:00:05","MH-LT-005","Windows","Release: 7 Benchmark Date: 30 Sep 2026"
+"Microsoft Windows 11","Microsoft_Windows_11_STIG","2","V-253470","medium","SV-253470r1268228","WN11-SO-000251","Unclass",,"","Windows 11 must use multifactor authentication for local and network access to privileged and nonprivileged accounts.","For nondomain joined systems, configuring Windows Hello for sign-on options would be suggested based on the organization's needs and capabilities.","Without the use of multifactor authentication, the ease of access to privileged and nonprivileged functions is greatly increased. 
+
+All domain accounts must be enabled for multifactor authentication with the exception of local emergency accounts. 
+
+Multifactor authentication requires using two or more factors to achieve authentication.
+
+Factors include: 
+
+1) Something a user knows (e.g., password/PIN);
+
+2) Something a user has (e.g., cryptographic identification device, token); and
+
+3) Something a user is (e.g., biometric).
+
+A privileged account is defined as an information system account with authorizations of a privileged user.
+
+Network access is defined as access to an information system by a user (or a process acting on behalf of a user) communicating through a network (e.g., local area network, wide area network, or the internet).
+
+Local access is defined as access to an organizational information system by a user (or process acting on behalf of a user) communicating through a direct connection without the use of a network.
+
+The DoW CAC with DoW-approved PKI is an example of multifactor authentication.
+
+Satisfies: SRG-OS-000106-GPOS-00053, SRG-OS-000107-GPOS-00054, SRG-OS-000108-GPOS-00055","CCI-000765
+Implement multifactor authentication for access to privileged accounts.
+NIST SP 800-53::IA-2 (1)
+NIST SP 800-53A::IA-2 (1).1
+NIST SP 800-53 Revision 4::IA-2 (1)
+NIST SP 800-53 Revision 5::IA-2 (1)
+","","If the system is not a member of a domain, this is Not Applicable.
+
+If all of the following settings exist and are populated, this is not a finding.
+
+\HKLM\SOFTWARE\Microsoft\Cryptography\Calais\Readers
+\HKLM\SOFTWARE\Microsoft\Cryptography\Calais\SmartCards","Microsoft_Windows_11__STIG.xml:","","10.0","","","false","","","","","","","Not Reviewed","Confirm applicability; Entra ID alone does not establish this check.","Domain membership and smart-card authentication path not established.",,,"","10.20.10.105","02:4D:48:00:00:05","MH-LT-005","Windows","Release: 11 Benchmark Date: 30 Sep 2026"
+"Microsoft Windows 11","Microsoft_Windows_11_STIG","2","V-253470","medium","SV-253470r1268228","WN11-SO-000251","Unclass",,"","Windows 11 must use multifactor authentication for local and network access to privileged and nonprivileged accounts.","For nondomain joined systems, configuring Windows Hello for sign-on options would be suggested based on the organization's needs and capabilities.","Without the use of multifactor authentication, the ease of access to privileged and nonprivileged functions is greatly increased. 
+
+All domain accounts must be enabled for multifactor authentication with the exception of local emergency accounts. 
+
+Multifactor authentication requires using two or more factors to achieve authentication.
+
+Factors include: 
+
+1) Something a user knows (e.g., password/PIN);
+
+2) Something a user has (e.g., cryptographic identification device, token); and
+
+3) Something a user is (e.g., biometric).
+
+A privileged account is defined as an information system account with authorizations of a privileged user.
+
+Network access is defined as access to an information system by a user (or a process acting on behalf of a user) communicating through a network (e.g., local area network, wide area network, or the internet).
+
+Local access is defined as access to an organizational information system by a user (or process acting on behalf of a user) communicating through a direct connection without the use of a network.
+
+The DoW CAC with DoW-approved PKI is an example of multifactor authentication.
+
+Satisfies: SRG-OS-000106-GPOS-00053, SRG-OS-000107-GPOS-00054, SRG-OS-000108-GPOS-00055","CCI-000765
+Implement multifactor authentication for access to privileged accounts.
+NIST SP 800-53::IA-2 (1)
+NIST SP 800-53A::IA-2 (1).1
+NIST SP 800-53 Revision 4::IA-2 (1)
+NIST SP 800-53 Revision 5::IA-2 (1)
+","","If the system is not a member of a domain, this is Not Applicable.
+
+If all of the following settings exist and are populated, this is not a finding.
+
+\HKLM\SOFTWARE\Microsoft\Cryptography\Calais\Readers
+\HKLM\SOFTWARE\Microsoft\Cryptography\Calais\SmartCards","Microsoft_Windows_11__STIG.xml:","","10.0","","","false","","","","","","","Not Reviewed","Confirm applicability; Entra ID alone does not establish this check.","Domain membership and smart-card authentication path not established.",,,"","10.20.10.105","02:4D:48:00:00:05","MH-LT-005","Windows","Release: 11 Benchmark Date: 30 Sep 2026"
+"Microsoft Windows 11","Microsoft_Windows_11_STIG","2","V-253470","medium","SV-253470r1268228","WN11-SO-000251","Unclass",,"","Windows 11 must use multifactor authentication for local and network access to privileged and nonprivileged accounts.","For nondomain joined systems, configuring Windows Hello for sign-on options would be suggested based on the organization's needs and capabilities.","Without the use of multifactor authentication, the ease of access to privileged and nonprivileged functions is greatly increased. 
+
+All domain accounts must be enabled for multifactor authentication with the exception of local emergency accounts. 
+
+Multifactor authentication requires using two or more factors to achieve authentication.
+
+Factors include: 
+
+1) Something a user knows (e.g., password/PIN);
+
+2) Something a user has (e.g., cryptographic identification device, token); and
+
+3) Something a user is (e.g., biometric).
+
+A privileged account is defined as an information system account with authorizations of a privileged user.
+
+Network access is defined as access to an information system by a user (or a process acting on behalf of a user) communicating through a network (e.g., local area network, wide area network, or the internet).
+
+Local access is defined as access to an organizational information system by a user (or process acting on behalf of a user) communicating through a direct connection without the use of a network.
+
+The DoW CAC with DoW-approved PKI is an example of multifactor authentication.
+
+Satisfies: SRG-OS-000106-GPOS-00053, SRG-OS-000107-GPOS-00054, SRG-OS-000108-GPOS-00055","CCI-000765
+Implement multifactor authentication for access to privileged accounts.
+NIST SP 800-53::IA-2 (1)
+NIST SP 800-53A::IA-2 (1).1
+NIST SP 800-53 Revision 4::IA-2 (1)
+NIST SP 800-53 Revision 5::IA-2 (1)
+","","If the system is not a member of a domain, this is Not Applicable.
+
+If all of the following settings exist and are populated, this is not a finding.
+
+\HKLM\SOFTWARE\Microsoft\Cryptography\Calais\Readers
+\HKLM\SOFTWARE\Microsoft\Cryptography\Calais\SmartCards","Microsoft_Windows_11__STIG.xml:","","10.0","","","false","","","","","","","Not Reviewed","Confirm applicability; Entra ID alone does not establish this check.","Domain membership and smart-card authentication path not established.",,,"","10.20.10.105","02:4D:48:00:00:05","MH-LT-005","Windows","Release: 11 Benchmark Date: 30 Sep 2026"
+"Microsoft Windows 11","Microsoft_Windows_11_STIG","2","V-253470","medium","SV-253470r1268228","WN11-SO-000251","Unclass",,"","Windows 11 must use multifactor authentication for local and network access to privileged and nonprivileged accounts.","For nondomain joined systems, configuring Windows Hello for sign-on options would be suggested based on the organization's needs and capabilities.","Without the use of multifactor authentication, the ease of access to privileged and nonprivileged functions is greatly increased. 
+
+All domain accounts must be enabled for multifactor authentication with the exception of local emergency accounts. 
+
+Multifactor authentication requires using two or more factors to achieve authentication.
+
+Factors include: 
+
+1) Something a user knows (e.g., password/PIN);
+
+2) Something a user has (e.g., cryptographic identification device, token); and
+
+3) Something a user is (e.g., biometric).
+
+A privileged account is defined as an information system account with authorizations of a privileged user.
+
+Network access is defined as access to an information system by a user (or a process acting on behalf of a user) communicating through a network (e.g., local area network, wide area network, or the internet).
+
+Local access is defined as access to an organizational information system by a user (or process acting on behalf of a user) communicating through a direct connection without the use of a network.
+
+The DoW CAC with DoW-approved PKI is an example of multifactor authentication.
+
+Satisfies: SRG-OS-000106-GPOS-00053, SRG-OS-000107-GPOS-00054, SRG-OS-000108-GPOS-00055","CCI-000765
+Implement multifactor authentication for access to privileged accounts.
+NIST SP 800-53::IA-2 (1)
+NIST SP 800-53A::IA-2 (1).1
+NIST SP 800-53 Revision 4::IA-2 (1)
+NIST SP 800-53 Revision 5::IA-2 (1)
+","","If the system is not a member of a domain, this is Not Applicable.
+
+If all of the following settings exist and are populated, this is not a finding.
+
+\HKLM\SOFTWARE\Microsoft\Cryptography\Calais\Readers
+\HKLM\SOFTWARE\Microsoft\Cryptography\Calais\SmartCards","Microsoft_Windows_11__STIG.xml:","","10.0","","","false","","","","","","","Not Reviewed","Confirm applicability; Entra ID alone does not establish this check.","Domain membership and smart-card authentication path not established.",,,"","10.20.10.105","02:4D:48:00:00:05","MH-LT-005","Windows","Release: 11 Benchmark Date: 30 Sep 2026"
+"Microsoft Windows 11","Microsoft_Windows_11_STIG","2","V-253470","medium","SV-253470r1268228","WN11-SO-000251","Unclass",,"","Windows 11 must use multifactor authentication for local and network access to privileged and nonprivileged accounts.","For nondomain joined systems, configuring Windows Hello for sign-on options would be suggested based on the organization's needs and capabilities.","Without the use of multifactor authentication, the ease of access to privileged and nonprivileged functions is greatly increased. 
+
+All domain accounts must be enabled for multifactor authentication with the exception of local emergency accounts. 
+
+Multifactor authentication requires using two or more factors to achieve authentication.
+
+Factors include: 
+
+1) Something a user knows (e.g., password/PIN);
+
+2) Something a user has (e.g., cryptographic identification device, token); and
+
+3) Something a user is (e.g., biometric).
+
+A privileged account is defined as an information system account with authorizations of a privileged user.
+
+Network access is defined as access to an information system by a user (or a process acting on behalf of a user) communicating through a network (e.g., local area network, wide area network, or the internet).
+
+Local access is defined as access to an organizational information system by a user (or process acting on behalf of a user) communicating through a direct connection without the use of a network.
+
+The DoW CAC with DoW-approved PKI is an example of multifactor authentication.
+
+Satisfies: SRG-OS-000106-GPOS-00053, SRG-OS-000107-GPOS-00054, SRG-OS-000108-GPOS-00055","CCI-000765
+Implement multifactor authentication for access to privileged accounts.
+NIST SP 800-53::IA-2 (1)
+NIST SP 800-53A::IA-2 (1).1
+NIST SP 800-53 Revision 4::IA-2 (1)
+NIST SP 800-53 Revision 5::IA-2 (1)
+","","If the system is not a member of a domain, this is Not Applicable.
+
+If all of the following settings exist and are populated, this is not a finding.
+
+\HKLM\SOFTWARE\Microsoft\Cryptography\Calais\Readers
+\HKLM\SOFTWARE\Microsoft\Cryptography\Calais\SmartCards","Microsoft_Windows_11__STIG.xml:","","10.0","","","false","","","","","","","Not Reviewed","Confirm applicability; Entra ID alone does not establish this check.","Domain membership and smart-card authentication path not established.",,,"","10.20.10.105","02:4D:48:00:00:05","MH-LT-005","Windows","Release: 11 Benchmark Date: 30 Sep 2026"
+~~~~~~~ Unclassified ~~~~~~

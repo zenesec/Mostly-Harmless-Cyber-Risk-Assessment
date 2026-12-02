@@ -1,0 +1,1912 @@
+~~~~~~~ Unclassified ~~~~~~,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+Benchmark Name,Benchmark ID,Release Info,Version,Group ID,Severity,Rule ID,STIG ID,Classification,Asset Posture,SRG ID,Rule Title,Fix Text,Discussion,CCIs,Legacy IDs,Check Content,Check Content Ref,IA Controls,Weight,False Positives,False Negatives,Documentable,Security Override Guidance,Potential Impacts,Third Party Tools,Responsibility,Mitigations,Mitigation Control,Status,Comments,Finding Details,Severity Override,Severity Override Reason,FQDN,IP Address,MAC Address,Host Name,Technology Area
+Microsoft Windows 11,Microsoft_Windows_11_STIG,Release: 11 Benchmark Date: 30 Sep 2026,2,V-253265,high,SV-253265r1268226,WN11-00-000050,Unclass,,,Local volumes must be formatted using NTFS.,Format all local volumes to use NTFS.,"The ability to set access permissions and auditing is critical to maintaining the security and proper access controls of a system. To support this, volumes must be formatted using the NTFS file system.","CCI-000213
+Enforce approved authorizations for logical access to information and system resources in accordance with applicable access control policies.
+NIST SP 800-53::AC-3
+NIST SP 800-53A::AC-3.1
+NIST SP 800-53 Revision 4::AC-3
+NIST SP 800-53 Revision 5::AC-3",,"Run ""Computer Management"".
+Navigate to Storage >> Disk Management.
+
+If the ""File System"" column does not indicate ""NTFS"" for each volume assigned a drive letter, this is a finding.
+
+This does not apply to system partitions such the Recovery and EFI System Partition.",Microsoft_Windows_11__STIG.xml:,,10,,,false,,,,,,,Not a Finding,Required local policy/configuration set.,Checked. Local volumes required to be formatted using NTFS.,,,,10.20.10.105,02:4D:48:00:00:05,MH-LT-005,Windows
+Microsoft Windows 11,Microsoft_Windows_11_STIG,Release: 11 Benchmark Date: 30 Sep 2026,2,V-253480,medium,SV-253480r1268226,WN11-UR-000010,Unclass,,,"The ""Access this computer from the network"" user right must only be assigned to the Administrators and Remote Desktop Users groups.","Configure the policy value for Computer Configuration >> Windows Settings >> Security Settings >> Local Policies >> User Rights Assignment >> ""Access this computer from the network"" to only include the following groups or accounts:
+
+Administrators  
+Remote Desktop Users","Inappropriate granting of user rights can provide system, administrative, and other high-level capabilities.
+
+Accounts with the ""Access this computer from the network"" user right may access resources on the system, and must be limited to those that require it.","CCI-000213
+Enforce approved authorizations for logical access to information and system resources in accordance with applicable access control policies.
+NIST SP 800-53::AC-3
+NIST SP 800-53A::AC-3.1
+NIST SP 800-53 Revision 4::AC-3
+NIST SP 800-53 Revision 5::AC-3",,"Verify the effective setting in Local Group Policy Editor.
+Run ""gpedit.msc"".
+
+Navigate to Local Computer Policy >> Computer Configuration >> Windows Settings >> Security Settings >> Local Policies >> User Rights Assignment.
+
+If any groups or accounts other than the following are granted the ""Access this computer from the network"" user right, this is a finding:
+
+Administrators
+Remote Desktop Users
+
+If a domain application account such as for a management tool requires this user right, this would not be a finding.
+
+Vendor documentation must support the requirement for having the user right.
+
+The requirement must be documented with the ISSO.
+
+The application account, managed at the domain level, must meet requirements for application account passwords, such as length and frequency of changes as defined in the Windows Server STIGs.",Microsoft_Windows_11__STIG.xml:,,10,,,false,,,,,,,Not a Finding,Required local policy/configuration set.,"Checked. The ""Access this computer from the network"" user right required to only be assigned to the Administrators and Remote Desktop Users groups.",,,,10.20.10.105,02:4D:48:00:00:05,MH-LT-005,Windows
+Microsoft Windows 11,Microsoft_Windows_11_STIG,Release: 11 Benchmark Date: 30 Sep 2026,2,V-253482,medium,SV-253482r1268226,WN11-UR-000025,Unclass,,,"The ""Allow log on locally"" user right must only be assigned to the Administrators and Users groups.","Configure the policy value for Computer Configuration >> Windows Settings >> Security Settings >> Local Policies >> User Rights Assignment >> ""Allow log on locally"" to only include the following groups or accounts:
+
+Administrators
+Users","Inappropriate granting of user rights can provide system, administrative, and other high-level capabilities.
+
+Accounts with the ""Allow log on locally"" user right can log on interactively to a system.","CCI-000213
+Enforce approved authorizations for logical access to information and system resources in accordance with applicable access control policies.
+NIST SP 800-53::AC-3
+NIST SP 800-53A::AC-3.1
+NIST SP 800-53 Revision 4::AC-3
+NIST SP 800-53 Revision 5::AC-3",,"Verify the effective setting in Local Group Policy Editor.
+
+Run ""gpedit.msc"".
+
+Navigate to Local Computer Policy >> Computer Configuration >> Windows Settings >> Security Settings >> Local Policies >> User Rights Assignment.
+
+If any groups or accounts other than the following are granted the ""Allow log on locally"" user right, this is a finding:
+
+Administrators
+Users",Microsoft_Windows_11__STIG.xml:,,10,,,false,,,,,,,Not a Finding,Required local policy/configuration set.,"Checked. The ""Allow log on locally"" user right required to only be assigned to the Administrators and Users groups.",,,,10.20.10.105,02:4D:48:00:00:05,MH-LT-005,Windows
+Microsoft Windows 11,Microsoft_Windows_11_STIG,Release: 11 Benchmark Date: 30 Sep 2026,2,V-253491,medium,SV-253491r1268226,WN11-UR-000070,Unclass,,,"The ""Deny access to this computer from the network"" user right on workstations must be configured to prevent access from highly privileged domain accounts and local accounts on domain systems and unauthenticated access on all systems.","Configure the policy value for Computer Configuration >> Windows Settings >> Security Settings >> Local Policies >> User Rights Assignment >> ""Deny access to this computer from the network"" to include the following:
+
+Domain Systems Only:
+Enterprise Admins group
+Domain Admins group
+Local account (see Note below)
+
+All Systems:
+Guests group
+
+Privileged Access Workstations (PAWs) dedicated to the management of Active Directory are exempt from denying the Enterprise Admins and Domain Admins groups. (See the Windows Privileged Access Workstation STIG for PAW requirements.)
+
+Note: ""Local account"" is a built-in security group used to assign user rights and permissions to all local accounts.","Inappropriate granting of user rights can provide system, administrative, and other high-level capabilities.
+
+The ""Deny access to this computer from the network"" right defines the accounts that are prevented from logging on from the network.
+
+In an Active Directory Domain, denying logons to the Enterprise Admins and Domain Admins groups on lower trust systems helps mitigate the risk of privilege escalation from credential theft attacks, which could lead to the compromise of an entire domain.
+
+Local accounts on domain-joined systems must also be assigned this right to decrease the risk of lateral movement resulting from credential theft attacks.
+
+The Guests group must be assigned this right to prevent unauthenticated access.","CCI-000213
+Enforce approved authorizations for logical access to information and system resources in accordance with applicable access control policies.
+NIST SP 800-53::AC-3
+NIST SP 800-53A::AC-3.1
+NIST SP 800-53 Revision 4::AC-3
+NIST SP 800-53 Revision 5::AC-3",,"Verify the effective setting in Local Group Policy Editor.
+
+Run ""gpedit.msc"".
+
+Navigate to Local Computer Policy >> Computer Configuration >> Windows Settings >> Security Settings >> Local Policies >> User Rights Assignment.
+
+If the following groups or accounts are not defined for the ""Deny access to this computer from the network"" right, this is a finding:
+
+Domain Systems Only:
+Enterprise Admins group
+Domain Admins group
+Local account (see Note below)
+
+All Systems:
+Guests group
+
+Privileged Access Workstations (PAWs) dedicated to the management of Active Directory are exempt from denying the Enterprise Admins and Domain Admins groups. (See the Windows Privileged Access Workstation STIG for PAW requirements.)
+
+Note: ""Local account"" is a built-in security group used to assign user rights and permissions to all local accounts.",Microsoft_Windows_11__STIG.xml:,,10,,,false,,,,,,,Not Reviewed,Inventory lists Entra ID; no AD domain is assumed.,AD-specific applicability not established.,,,,10.20.10.105,02:4D:48:00:00:05,MH-LT-005,Windows
+Microsoft Windows 11,Microsoft_Windows_11_STIG,Release: 11 Benchmark Date: 30 Sep 2026,2,V-253492,medium,SV-253492r1268226,WN11-UR-000075,Unclass,,,"The ""Deny log on as a batch job"" user right on domain-joined workstations must be configured to prevent access from highly privileged domain accounts.","This requirement is applicable to domain-joined systems, for standalone systems this is NA.
+
+Configure the policy value for Computer Configuration >> Windows Settings >> Security Settings >> Local Policies >> User Rights Assignment >> ""Deny log on as a batch job"" to include the following:
+
+Domain Systems Only:
+Enterprise Admin Group
+Domain Admin Group","Inappropriate granting of user rights can provide system, administrative, and other high-level capabilities.
+
+The ""Deny log on as a batch job"" right defines accounts that are prevented from logging on to the system as a batch job, such as Task Scheduler.
+
+In an Active Directory Domain, denying logons to the Enterprise Admins and Domain Admins groups on lower trust systems helps mitigate the risk of privilege escalation from credential theft attacks which could lead to the compromise of an entire domain.","CCI-000213
+Enforce approved authorizations for logical access to information and system resources in accordance with applicable access control policies.
+NIST SP 800-53::AC-3
+NIST SP 800-53A::AC-3.1
+NIST SP 800-53 Revision 4::AC-3
+NIST SP 800-53 Revision 5::AC-3",,"This requirement is applicable to domain-joined systems, for standalone systems this is NA.
+
+Verify the effective setting in Local Group Policy Editor.
+Run ""gpedit.msc"".
+
+Navigate to Local Computer Policy >> Computer Configuration >> Windows Settings >> Security Settings >> Local Policies >> User Rights Assignment.
+
+If the following groups or accounts are not defined for the ""Deny log on as a batch job"" right, this is a finding:
+
+Domain Systems Only:
+Enterprise Admin Group
+Domain Admin Group",Microsoft_Windows_11__STIG.xml:,,10,,,false,,,,,,,Not Reviewed,Inventory lists Entra ID; no AD domain is assumed.,AD-specific applicability not established.,,,,10.20.10.105,02:4D:48:00:00:05,MH-LT-005,Windows
+Microsoft Windows 11,Microsoft_Windows_11_STIG,Release: 11 Benchmark Date: 30 Sep 2026,2,V-253493,medium,SV-253493r1268226,WN11-UR-000080,Unclass,,,"The ""Deny log on as a service"" user right on Windows 11 domain-joined workstations must be configured to prevent access from highly privileged domain accounts.","This requirement is applicable to domain-joined systems, for standalone systems this is NA.
+
+Configure the policy value for Computer Configuration >> Windows Settings >> Security Settings >> Local Policies >> User Rights Assignment >> ""Deny log on as a service"" to include the following:
+
+Domain Systems Only:
+Enterprise Admins Group
+Domain Admins Group","Inappropriate granting of user rights can provide system, administrative, and other high-level capabilities.
+
+The ""Deny log on as a service"" right defines accounts that are denied log on as a service.
+
+In an Active Directory Domain, denying logons to the Enterprise Admins and Domain Admins groups on lower trust systems helps mitigate the risk of privilege escalation from credential theft attacks which could lead to the compromise of an entire domain.
+
+Incorrect configurations could prevent services from starting and result in a DoS.","CCI-000213
+Enforce approved authorizations for logical access to information and system resources in accordance with applicable access control policies.
+NIST SP 800-53::AC-3
+NIST SP 800-53A::AC-3.1
+NIST SP 800-53 Revision 4::AC-3
+NIST SP 800-53 Revision 5::AC-3",,"This requirement is applicable to domain-joined systems, for standalone systems this is NA.
+
+Verify the effective setting in Local Group Policy Editor.
+Run ""gpedit.msc"".
+
+Navigate to Local Computer Policy >> Computer Configuration >> Windows Settings >> Security Settings >> Local Policies >> User Rights Assignment.
+
+If the following groups or accounts are not defined for the ""Deny log on as a service"" right , this is a finding:
+
+Domain Systems Only:
+Enterprise Admins Group
+Domain Admins Group",Microsoft_Windows_11__STIG.xml:,,10,,,false,,,,,,,Not Reviewed,Confirm scope/tailoring and required validation evidence.,Literal government-specific requirement not resolved.,,,,10.20.10.105,02:4D:48:00:00:05,MH-LT-005,Windows
+Microsoft Windows 11,Microsoft_Windows_11_STIG,Release: 11 Benchmark Date: 30 Sep 2026,2,V-253494,medium,SV-253494r1268226,WN11-UR-000085,Unclass,,,"The ""Deny log on locally"" user right on workstations must be configured to prevent access from highly privileged domain accounts on domain systems and unauthenticated access on all systems.","Configure the policy value for Computer Configuration >> Windows Settings >> Security Settings >> Local Policies >> User Rights Assignment >> ""Deny log on locally"" to include the following:
+
+Domain Systems Only:
+Enterprise Admins Group
+Domain Admins Group
+
+Privileged Access Workstations (PAWs) dedicated to the management of Active Directory are exempt from denying the Enterprise Admins and Domain Admins groups. (See the Windows Privileged Access Workstation STIG for PAW requirements.)
+
+All Systems:
+Guests Group","Inappropriate granting of user rights can provide system, administrative, and other high-level capabilities.
+
+The ""Deny log on locally"" right defines accounts that are prevented from logging on interactively.
+
+In an Active Directory Domain, denying logons to the Enterprise Admins and Domain Admins groups on lower trust systems helps mitigate the risk of privilege escalation from credential theft attacks, which could lead to the compromise of an entire domain.
+
+The Guests group must be assigned this right to prevent unauthenticated access.","CCI-000213
+Enforce approved authorizations for logical access to information and system resources in accordance with applicable access control policies.
+NIST SP 800-53::AC-3
+NIST SP 800-53A::AC-3.1
+NIST SP 800-53 Revision 4::AC-3
+NIST SP 800-53 Revision 5::AC-3",,"Verify the effective setting in Local Group Policy Editor.
+
+Run ""gpedit.msc"".
+
+Navigate to Local Computer Policy >> Computer Configuration >> Windows Settings >> Security Settings >> Local Policies >> User Rights Assignment.
+
+If the following groups or accounts are not defined for the ""Deny log on locally"" right, this is a finding.
+
+Domain Systems Only:
+Enterprise Admins Group
+Domain Admins Group
+
+Privileged Access Workstations (PAWs) dedicated to the management of Active Directory are exempt from denying the Enterprise Admins and Domain Admins groups. (See the Windows Privileged Access Workstation STIG for PAW requirements.)
+
+All Systems:
+Guests Group",Microsoft_Windows_11__STIG.xml:,,10,,,false,,,,,,,Not Reviewed,Inventory lists Entra ID; no AD domain is assumed.,AD-specific applicability not established.,,,,10.20.10.105,02:4D:48:00:00:05,MH-LT-005,Windows
+Microsoft Windows 11,Microsoft_Windows_11_STIG,Release: 11 Benchmark Date: 30 Sep 2026,2,V-253495,medium,SV-253495r1268226,WN11-UR-000090,Unclass,,,"The ""Deny log on through Remote Desktop Services"" user right on Windows 11 workstations must be configured to prevent access from highly privileged domain accounts and local accounts on domain systems and unauthenticated access on all systems.","Configure the policy value for Computer Configuration >> Windows Settings >> Security Settings >> Local Policies >> User Rights Assignment >> ""Deny log on through Remote Desktop Services"" to include the following:
+
+If Remote Desktop Services is not used by the organization, assign the Everyone group this right to prevent all access.
+
+Domain Systems Only:
+Enterprise Admins group
+Domain Admins group
+Local account (see Note below)
+
+All Systems:
+Guests group
+
+Privileged Access Workstations (PAWs) dedicated to the management of Active Directory are exempt from denying the Enterprise Admins and Domain Admins groups. (See the Windows Privileged Access Workstation STIG for PAW requirements.)
+
+Note: ""Local account"" is a built-in security group used to assign user rights and permissions to all local accounts.","Inappropriate granting of user rights can provide system, administrative, and other high-level capabilities.
+
+The ""Deny log on through Remote Desktop Services"" right defines the accounts that are prevented from logging on using Remote Desktop Services.
+
+If Remote Desktop Services is not used by the organization, the Everyone group must be assigned this right to prevent all access.
+
+In an Active Directory Domain, denying logons to the Enterprise Admins and Domain Admins groups on lower trust systems helps mitigate the risk of privilege escalation from credential theft attacks, which could lead to the compromise of an entire domain.
+
+Local accounts on domain-joined systems must also be assigned this right to decrease the risk of lateral movement resulting from credential theft attacks.
+
+The Guests group must be assigned this right to prevent unauthenticated access.","CCI-000213
+Enforce approved authorizations for logical access to information and system resources in accordance with applicable access control policies.
+NIST SP 800-53::AC-3
+NIST SP 800-53A::AC-3.1
+NIST SP 800-53 Revision 4::AC-3
+NIST SP 800-53 Revision 5::AC-3
+CCI-002314
+Employ automated mechanisms to control remote access methods.
+NIST SP 800-53 Revision 4::AC-17 (1)
+NIST SP 800-53 Revision 5::AC-17 (1)",,"Verify the effective setting in Local Group Policy Editor.
+
+Run ""gpedit.msc"".
+
+Navigate to Local Computer Policy >> Computer Configuration >> Windows Settings >> Security Settings >> Local Policies >> User Rights Assignment.
+
+If the following groups or accounts are not defined for the ""Deny log on through Remote Desktop Services"" right, this is a finding:
+
+If Remote Desktop Services is not used by the organization, the ""Everyone"" group can replace all of the groups listed below.
+
+Domain Systems Only:
+Enterprise Admins group
+Domain Admins group
+Local account (see Note below)
+
+All Systems:
+Guests group
+
+Privileged Access Workstations (PAWs) dedicated to the management of Active Directory are exempt from denying the Enterprise Admins and Domain Admins groups. (See the Windows Privileged Access Workstation STIG for PAW requirements.)
+
+Note: ""Local account"" is a built-in security group used to assign user rights and permissions to all local accounts.",Microsoft_Windows_11__STIG.xml:,,10,,,false,,,,,,,Not Reviewed,Confirm scope/tailoring and required validation evidence.,Literal government-specific requirement not resolved.,,,,10.20.10.105,02:4D:48:00:00:05,MH-LT-005,Windows
+Microsoft Windows 11,Microsoft_Windows_11_STIG,Release: 11 Benchmark Date: 30 Sep 2026,2,V-253265,high,SV-253265r1268226,WN11-00-000050,Unclass,,,Local volumes must be formatted using NTFS.,Format all local volumes to use NTFS.,"The ability to set access permissions and auditing is critical to maintaining the security and proper access controls of a system. To support this, volumes must be formatted using the NTFS file system.","CCI-000213
+Enforce approved authorizations for logical access to information and system resources in accordance with applicable access control policies.
+NIST SP 800-53::AC-3
+NIST SP 800-53A::AC-3.1
+NIST SP 800-53 Revision 4::AC-3
+NIST SP 800-53 Revision 5::AC-3",,"Run ""Computer Management"".
+Navigate to Storage >> Disk Management.
+
+If the ""File System"" column does not indicate ""NTFS"" for each volume assigned a drive letter, this is a finding.
+
+This does not apply to system partitions such the Recovery and EFI System Partition.",Microsoft_Windows_11__STIG.xml:,,10,,,false,,,,,,,Not a Finding,Required local policy/configuration set.,Checked. Local volumes required to be formatted using NTFS.,,,,10.20.10.105,02:4D:48:00:00:05,MH-LT-005,Windows
+Microsoft Windows 11,Microsoft_Windows_11_STIG,Release: 11 Benchmark Date: 30 Sep 2026,2,V-253480,medium,SV-253480r1268226,WN11-UR-000010,Unclass,,,"The ""Access this computer from the network"" user right must only be assigned to the Administrators and Remote Desktop Users groups.","Configure the policy value for Computer Configuration >> Windows Settings >> Security Settings >> Local Policies >> User Rights Assignment >> ""Access this computer from the network"" to only include the following groups or accounts:
+
+Administrators  
+Remote Desktop Users","Inappropriate granting of user rights can provide system, administrative, and other high-level capabilities.
+
+Accounts with the ""Access this computer from the network"" user right may access resources on the system, and must be limited to those that require it.","CCI-000213
+Enforce approved authorizations for logical access to information and system resources in accordance with applicable access control policies.
+NIST SP 800-53::AC-3
+NIST SP 800-53A::AC-3.1
+NIST SP 800-53 Revision 4::AC-3
+NIST SP 800-53 Revision 5::AC-3",,"Verify the effective setting in Local Group Policy Editor.
+Run ""gpedit.msc"".
+
+Navigate to Local Computer Policy >> Computer Configuration >> Windows Settings >> Security Settings >> Local Policies >> User Rights Assignment.
+
+If any groups or accounts other than the following are granted the ""Access this computer from the network"" user right, this is a finding:
+
+Administrators
+Remote Desktop Users
+
+If a domain application account such as for a management tool requires this user right, this would not be a finding.
+
+Vendor documentation must support the requirement for having the user right.
+
+The requirement must be documented with the ISSO.
+
+The application account, managed at the domain level, must meet requirements for application account passwords, such as length and frequency of changes as defined in the Windows Server STIGs.",Microsoft_Windows_11__STIG.xml:,,10,,,false,,,,,,,Not a Finding,Required local policy/configuration set.,"Checked. The ""Access this computer from the network"" user right required to only be assigned to the Administrators and Remote Desktop Users groups.",,,,10.20.10.105,02:4D:48:00:00:05,MH-LT-005,Windows
+Microsoft Windows 11,Microsoft_Windows_11_STIG,Release: 11 Benchmark Date: 30 Sep 2026,2,V-253482,medium,SV-253482r1268226,WN11-UR-000025,Unclass,,,"The ""Allow log on locally"" user right must only be assigned to the Administrators and Users groups.","Configure the policy value for Computer Configuration >> Windows Settings >> Security Settings >> Local Policies >> User Rights Assignment >> ""Allow log on locally"" to only include the following groups or accounts:
+
+Administrators
+Users","Inappropriate granting of user rights can provide system, administrative, and other high-level capabilities.
+
+Accounts with the ""Allow log on locally"" user right can log on interactively to a system.","CCI-000213
+Enforce approved authorizations for logical access to information and system resources in accordance with applicable access control policies.
+NIST SP 800-53::AC-3
+NIST SP 800-53A::AC-3.1
+NIST SP 800-53 Revision 4::AC-3
+NIST SP 800-53 Revision 5::AC-3",,"Verify the effective setting in Local Group Policy Editor.
+
+Run ""gpedit.msc"".
+
+Navigate to Local Computer Policy >> Computer Configuration >> Windows Settings >> Security Settings >> Local Policies >> User Rights Assignment.
+
+If any groups or accounts other than the following are granted the ""Allow log on locally"" user right, this is a finding:
+
+Administrators
+Users",Microsoft_Windows_11__STIG.xml:,,10,,,false,,,,,,,Not a Finding,Required local policy/configuration set.,"Checked. The ""Allow log on locally"" user right required to only be assigned to the Administrators and Users groups.",,,,10.20.10.105,02:4D:48:00:00:05,MH-LT-005,Windows
+Microsoft Windows 11,Microsoft_Windows_11_STIG,Release: 11 Benchmark Date: 30 Sep 2026,2,V-253491,medium,SV-253491r1268226,WN11-UR-000070,Unclass,,,"The ""Deny access to this computer from the network"" user right on workstations must be configured to prevent access from highly privileged domain accounts and local accounts on domain systems and unauthenticated access on all systems.","Configure the policy value for Computer Configuration >> Windows Settings >> Security Settings >> Local Policies >> User Rights Assignment >> ""Deny access to this computer from the network"" to include the following:
+
+Domain Systems Only:
+Enterprise Admins group
+Domain Admins group
+Local account (see Note below)
+
+All Systems:
+Guests group
+
+Privileged Access Workstations (PAWs) dedicated to the management of Active Directory are exempt from denying the Enterprise Admins and Domain Admins groups. (See the Windows Privileged Access Workstation STIG for PAW requirements.)
+
+Note: ""Local account"" is a built-in security group used to assign user rights and permissions to all local accounts.","Inappropriate granting of user rights can provide system, administrative, and other high-level capabilities.
+
+The ""Deny access to this computer from the network"" right defines the accounts that are prevented from logging on from the network.
+
+In an Active Directory Domain, denying logons to the Enterprise Admins and Domain Admins groups on lower trust systems helps mitigate the risk of privilege escalation from credential theft attacks, which could lead to the compromise of an entire domain.
+
+Local accounts on domain-joined systems must also be assigned this right to decrease the risk of lateral movement resulting from credential theft attacks.
+
+The Guests group must be assigned this right to prevent unauthenticated access.","CCI-000213
+Enforce approved authorizations for logical access to information and system resources in accordance with applicable access control policies.
+NIST SP 800-53::AC-3
+NIST SP 800-53A::AC-3.1
+NIST SP 800-53 Revision 4::AC-3
+NIST SP 800-53 Revision 5::AC-3",,"Verify the effective setting in Local Group Policy Editor.
+
+Run ""gpedit.msc"".
+
+Navigate to Local Computer Policy >> Computer Configuration >> Windows Settings >> Security Settings >> Local Policies >> User Rights Assignment.
+
+If the following groups or accounts are not defined for the ""Deny access to this computer from the network"" right, this is a finding:
+
+Domain Systems Only:
+Enterprise Admins group
+Domain Admins group
+Local account (see Note below)
+
+All Systems:
+Guests group
+
+Privileged Access Workstations (PAWs) dedicated to the management of Active Directory are exempt from denying the Enterprise Admins and Domain Admins groups. (See the Windows Privileged Access Workstation STIG for PAW requirements.)
+
+Note: ""Local account"" is a built-in security group used to assign user rights and permissions to all local accounts.",Microsoft_Windows_11__STIG.xml:,,10,,,false,,,,,,,Not Reviewed,Inventory lists Entra ID; no AD domain is assumed.,AD-specific applicability not established.,,,,10.20.10.105,02:4D:48:00:00:05,MH-LT-005,Windows
+Microsoft Windows 11,Microsoft_Windows_11_STIG,Release: 11 Benchmark Date: 30 Sep 2026,2,V-253492,medium,SV-253492r1268226,WN11-UR-000075,Unclass,,,"The ""Deny log on as a batch job"" user right on domain-joined workstations must be configured to prevent access from highly privileged domain accounts.","This requirement is applicable to domain-joined systems, for standalone systems this is NA.
+
+Configure the policy value for Computer Configuration >> Windows Settings >> Security Settings >> Local Policies >> User Rights Assignment >> ""Deny log on as a batch job"" to include the following:
+
+Domain Systems Only:
+Enterprise Admin Group
+Domain Admin Group","Inappropriate granting of user rights can provide system, administrative, and other high-level capabilities.
+
+The ""Deny log on as a batch job"" right defines accounts that are prevented from logging on to the system as a batch job, such as Task Scheduler.
+
+In an Active Directory Domain, denying logons to the Enterprise Admins and Domain Admins groups on lower trust systems helps mitigate the risk of privilege escalation from credential theft attacks which could lead to the compromise of an entire domain.","CCI-000213
+Enforce approved authorizations for logical access to information and system resources in accordance with applicable access control policies.
+NIST SP 800-53::AC-3
+NIST SP 800-53A::AC-3.1
+NIST SP 800-53 Revision 4::AC-3
+NIST SP 800-53 Revision 5::AC-3",,"This requirement is applicable to domain-joined systems, for standalone systems this is NA.
+
+Verify the effective setting in Local Group Policy Editor.
+Run ""gpedit.msc"".
+
+Navigate to Local Computer Policy >> Computer Configuration >> Windows Settings >> Security Settings >> Local Policies >> User Rights Assignment.
+
+If the following groups or accounts are not defined for the ""Deny log on as a batch job"" right, this is a finding:
+
+Domain Systems Only:
+Enterprise Admin Group
+Domain Admin Group",Microsoft_Windows_11__STIG.xml:,,10,,,false,,,,,,,Not Reviewed,Inventory lists Entra ID; no AD domain is assumed.,AD-specific applicability not established.,,,,10.20.10.105,02:4D:48:00:00:05,MH-LT-005,Windows
+Microsoft Windows 11,Microsoft_Windows_11_STIG,Release: 11 Benchmark Date: 30 Sep 2026,2,V-253493,medium,SV-253493r1268226,WN11-UR-000080,Unclass,,,"The ""Deny log on as a service"" user right on Windows 11 domain-joined workstations must be configured to prevent access from highly privileged domain accounts.","This requirement is applicable to domain-joined systems, for standalone systems this is NA.
+
+Configure the policy value for Computer Configuration >> Windows Settings >> Security Settings >> Local Policies >> User Rights Assignment >> ""Deny log on as a service"" to include the following:
+
+Domain Systems Only:
+Enterprise Admins Group
+Domain Admins Group","Inappropriate granting of user rights can provide system, administrative, and other high-level capabilities.
+
+The ""Deny log on as a service"" right defines accounts that are denied log on as a service.
+
+In an Active Directory Domain, denying logons to the Enterprise Admins and Domain Admins groups on lower trust systems helps mitigate the risk of privilege escalation from credential theft attacks which could lead to the compromise of an entire domain.
+
+Incorrect configurations could prevent services from starting and result in a DoS.","CCI-000213
+Enforce approved authorizations for logical access to information and system resources in accordance with applicable access control policies.
+NIST SP 800-53::AC-3
+NIST SP 800-53A::AC-3.1
+NIST SP 800-53 Revision 4::AC-3
+NIST SP 800-53 Revision 5::AC-3",,"This requirement is applicable to domain-joined systems, for standalone systems this is NA.
+
+Verify the effective setting in Local Group Policy Editor.
+Run ""gpedit.msc"".
+
+Navigate to Local Computer Policy >> Computer Configuration >> Windows Settings >> Security Settings >> Local Policies >> User Rights Assignment.
+
+If the following groups or accounts are not defined for the ""Deny log on as a service"" right , this is a finding:
+
+Domain Systems Only:
+Enterprise Admins Group
+Domain Admins Group",Microsoft_Windows_11__STIG.xml:,,10,,,false,,,,,,,Not Reviewed,Confirm scope/tailoring and required validation evidence.,Literal government-specific requirement not resolved.,,,,10.20.10.105,02:4D:48:00:00:05,MH-LT-005,Windows
+Microsoft Windows 11,Microsoft_Windows_11_STIG,Release: 11 Benchmark Date: 30 Sep 2026,2,V-253494,medium,SV-253494r1268226,WN11-UR-000085,Unclass,,,"The ""Deny log on locally"" user right on workstations must be configured to prevent access from highly privileged domain accounts on domain systems and unauthenticated access on all systems.","Configure the policy value for Computer Configuration >> Windows Settings >> Security Settings >> Local Policies >> User Rights Assignment >> ""Deny log on locally"" to include the following:
+
+Domain Systems Only:
+Enterprise Admins Group
+Domain Admins Group
+
+Privileged Access Workstations (PAWs) dedicated to the management of Active Directory are exempt from denying the Enterprise Admins and Domain Admins groups. (See the Windows Privileged Access Workstation STIG for PAW requirements.)
+
+All Systems:
+Guests Group","Inappropriate granting of user rights can provide system, administrative, and other high-level capabilities.
+
+The ""Deny log on locally"" right defines accounts that are prevented from logging on interactively.
+
+In an Active Directory Domain, denying logons to the Enterprise Admins and Domain Admins groups on lower trust systems helps mitigate the risk of privilege escalation from credential theft attacks, which could lead to the compromise of an entire domain.
+
+The Guests group must be assigned this right to prevent unauthenticated access.","CCI-000213
+Enforce approved authorizations for logical access to information and system resources in accordance with applicable access control policies.
+NIST SP 800-53::AC-3
+NIST SP 800-53A::AC-3.1
+NIST SP 800-53 Revision 4::AC-3
+NIST SP 800-53 Revision 5::AC-3",,"Verify the effective setting in Local Group Policy Editor.
+
+Run ""gpedit.msc"".
+
+Navigate to Local Computer Policy >> Computer Configuration >> Windows Settings >> Security Settings >> Local Policies >> User Rights Assignment.
+
+If the following groups or accounts are not defined for the ""Deny log on locally"" right, this is a finding.
+
+Domain Systems Only:
+Enterprise Admins Group
+Domain Admins Group
+
+Privileged Access Workstations (PAWs) dedicated to the management of Active Directory are exempt from denying the Enterprise Admins and Domain Admins groups. (See the Windows Privileged Access Workstation STIG for PAW requirements.)
+
+All Systems:
+Guests Group",Microsoft_Windows_11__STIG.xml:,,10,,,false,,,,,,,Not Reviewed,Inventory lists Entra ID; no AD domain is assumed.,AD-specific applicability not established.,,,,10.20.10.105,02:4D:48:00:00:05,MH-LT-005,Windows
+Microsoft Windows 11,Microsoft_Windows_11_STIG,Release: 11 Benchmark Date: 30 Sep 2026,2,V-253495,medium,SV-253495r1268226,WN11-UR-000090,Unclass,,,"The ""Deny log on through Remote Desktop Services"" user right on Windows 11 workstations must be configured to prevent access from highly privileged domain accounts and local accounts on domain systems and unauthenticated access on all systems.","Configure the policy value for Computer Configuration >> Windows Settings >> Security Settings >> Local Policies >> User Rights Assignment >> ""Deny log on through Remote Desktop Services"" to include the following:
+
+If Remote Desktop Services is not used by the organization, assign the Everyone group this right to prevent all access.
+
+Domain Systems Only:
+Enterprise Admins group
+Domain Admins group
+Local account (see Note below)
+
+All Systems:
+Guests group
+
+Privileged Access Workstations (PAWs) dedicated to the management of Active Directory are exempt from denying the Enterprise Admins and Domain Admins groups. (See the Windows Privileged Access Workstation STIG for PAW requirements.)
+
+Note: ""Local account"" is a built-in security group used to assign user rights and permissions to all local accounts.","Inappropriate granting of user rights can provide system, administrative, and other high-level capabilities.
+
+The ""Deny log on through Remote Desktop Services"" right defines the accounts that are prevented from logging on using Remote Desktop Services.
+
+If Remote Desktop Services is not used by the organization, the Everyone group must be assigned this right to prevent all access.
+
+In an Active Directory Domain, denying logons to the Enterprise Admins and Domain Admins groups on lower trust systems helps mitigate the risk of privilege escalation from credential theft attacks, which could lead to the compromise of an entire domain.
+
+Local accounts on domain-joined systems must also be assigned this right to decrease the risk of lateral movement resulting from credential theft attacks.
+
+The Guests group must be assigned this right to prevent unauthenticated access.","CCI-000213
+Enforce approved authorizations for logical access to information and system resources in accordance with applicable access control policies.
+NIST SP 800-53::AC-3
+NIST SP 800-53A::AC-3.1
+NIST SP 800-53 Revision 4::AC-3
+NIST SP 800-53 Revision 5::AC-3
+CCI-002314
+Employ automated mechanisms to control remote access methods.
+NIST SP 800-53 Revision 4::AC-17 (1)
+NIST SP 800-53 Revision 5::AC-17 (1)",,"Verify the effective setting in Local Group Policy Editor.
+
+Run ""gpedit.msc"".
+
+Navigate to Local Computer Policy >> Computer Configuration >> Windows Settings >> Security Settings >> Local Policies >> User Rights Assignment.
+
+If the following groups or accounts are not defined for the ""Deny log on through Remote Desktop Services"" right, this is a finding:
+
+If Remote Desktop Services is not used by the organization, the ""Everyone"" group can replace all of the groups listed below.
+
+Domain Systems Only:
+Enterprise Admins group
+Domain Admins group
+Local account (see Note below)
+
+All Systems:
+Guests group
+
+Privileged Access Workstations (PAWs) dedicated to the management of Active Directory are exempt from denying the Enterprise Admins and Domain Admins groups. (See the Windows Privileged Access Workstation STIG for PAW requirements.)
+
+Note: ""Local account"" is a built-in security group used to assign user rights and permissions to all local accounts.",Microsoft_Windows_11__STIG.xml:,,10,,,false,,,,,,,Not Reviewed,Confirm scope/tailoring and required validation evidence.,Literal government-specific requirement not resolved.,,,,10.20.10.105,02:4D:48:00:00:05,MH-LT-005,Windows
+Network Device Management Security Requirements Guide,Network_Device_Management_SRG,Release: 5 Benchmark Date: 01 Jul 2026,5,V-202017,high,SV-202017r1137874,SRG-APP-000033-NDM-000212,Unclass,,,The network device must be configured to assign appropriate user roles or access levels to authenticated users.,"Configure the network device to assign appropriate user roles or access levels to authenticated users, or configure the network device to leverage an AAA solution that will satisfy this objective.","Successful identification and authentication must not automatically give an entity full access to a network device or security domain. The lack of authorization-based access control could result in the immediate compromise and unauthorized access to sensitive information. All DOD systems must be properly configured to incorporate access control methods that do not rely solely on authentication for authorized access.
+
+Authorization is the process of determining whether an entity, once authenticated, is permitted to access a specific asset or set of resources. Information systems use access control policies and enforcement mechanisms to implement this requirement. Authorization procedures and controls must be implemented to ensure each authenticated entity also has a validated and current authorization.
+
+Some network devices are pre-configured with security groups. Other network devices enable operators to create custom security groups with custom permissions. For example, an ISSM may require read-only access to audit the network device. Operators may create an audit security group, define permissions and access levels for members of the group, and then assign the ISSM’s user persona to the audit security group. This is still considered privileged access, but the ISSM’s security group is more restrictive than the network administrator’s security group.
+
+Network devices that rely on AAA brokers for authentication and authorization services may need to identify the available security groups or access levels available on the network devices and convey that information to the AAA operator. Once the AAA broker identifies the user persona on the centralized directory service, the user’s security group memberships can be retrieved. The AAA operator may need to create a mapping that links target security groups from the directory service to the appropriate security groups or access levels on the network device. Once these mappings are configured, authorizations can happen dynamically, based on each user’s directory service group membership.
+
+This requirement also applies to Zero Trust initiatives.","CCI-000213
+Enforce approved authorizations for logical access to information and system resources in accordance with applicable access control policies.
+NIST SP 800-53::AC-3
+NIST SP 800-53A::AC-3.1
+NIST SP 800-53 Revision 4::AC-3
+NIST SP 800-53 Revision 5::AC-3",,"If the network device is configured to use a AAA service account, and the AAA broker is configured to assign authorization levels based on centralized user account group memberships on behalf of the network device, that will satisfy this objective. Because the responsibility for meeting this objective is transferred to the AAA broker, this requirement is not applicable for the local network device. This requirement may be verified by demonstration or configuration review.
+
+Verify the network device is configured to assign appropriate user roles or access levels to authenticated users. This requirement may be verified by demonstration or configuration review. If the network device does not enforce the assigned privilege level for each administrator and authorizations for access to all commands relative to the privilege level, this is a finding.",Network_Device_Management_SRG.xml:,,10,,,false,,,,,,,Not Reviewed,Need device/controller evidence for SRG-APP-000033-NDM-000212.,Generic requirement not yet mapped to UniFi implementation.,,,,10.20.10.105,02:4D:48:00:00:05,MH-LT-005,Windows
+Canonical Ubuntu 24.04 LTS,CAN_Ubuntu_24-04_STIG,Release: 7 Benchmark Date: 30 Sep 2026,1,V-270675,high,SV-270675r1268226,UBTU-24-102000,Unclass,,,Ubuntu 24.04 LTS when booted must require authentication upon booting into single-user and maintenance modes.,"Configure the system to require a password for authentication upon booting into single-user and maintenance modes. 
+ 
+Generate an encrypted (grub) password for root with the following command: 
+ 
+$ grub-mkpasswd-pbkdf2 
+Enter Password: 
+Reenter Password: 
+PBKDF2 hash of your password is grub.pbkdf2.sha512.10000.MFU48934NJD84NF8NSD39993JDHF84NG 
+ 
+Using the hash from the output, modify the ""/etc/grub.d/40_custom"" file with the following command to add a boot password: 
+ 
+$ sudo sed -i '$i set superusers=\""root\""\npassword_pbkdf2 root <hash>' /etc/grub.d/40_custom 
+ 
+where <hash> is the hash generated by grub-mkpasswd-pbkdf2 command. 
+ 
+Generate an updated ""grub.conf"" file with the new password by using the following command: 
+ 
+$ sudo update-grub","To mitigate the risk of unauthorized access to sensitive information by entities that have been issued certificates by DoW-approved PKIs, all DoW systems (e.g., web servers and web portals) must be properly configured to incorporate access control methods that do not rely solely on the possession of a certificate for access.  
+ 
+Successful authentication must not automatically give an entity access to an asset or security boundary. Authorization procedures and controls must be implemented to ensure each authenticated entity also has a validated and current authorization. Authorization is the process of determining whether an entity, once authenticated, is permitted to access a specific asset. Information systems use access control policies and enforcement mechanisms to implement this requirement. 
+ 
+Access control policies include identity-based policies, role-based policies, and attribute-based policies. Access enforcement mechanisms include access control lists, access control matrices, and cryptography. These policies and mechanisms must be employed by the application to control access between users (or processes acting on behalf of users) and objects (e.g., devices, files, records, processes, programs, and domains) in the information system.","CCI-000213
+Enforce approved authorizations for logical access to information and system resources in accordance with applicable access control policies.
+NIST SP 800-53::AC-3
+NIST SP 800-53A::AC-3.1
+NIST SP 800-53 Revision 4::AC-3
+NIST SP 800-53 Revision 5::AC-3",,"Verify Ubuntu 24.04 LTS requires a password for authentication upon booting into single-user and maintenance modes with the following command: 
+ 
+$ sudo grep -i password /boot/grub/grub.cfg 
+password_pbkdf2 root grub.pbkdf2.sha512.10000.MFU48934NJA87HF8NSD34493GDHF84NG 
+ 
+If the root password entry does not begin with ""password_pbkdf2"", this is a finding.",Canonical_Ubuntu_24.04_LTS_STIG.xml:,,10,,,false,,,,,,,Not Reviewed,Review UBTU-24-102000 with hosting provider.,Setting or supporting evidence not checked.,,,,10.20.10.105,02:4D:48:00:00:05,MH-LT-005,Windows
+F5 NGINX,F5_NGINX_STIG,Release: 2 Benchmark Date: 30 Sep 2026,1,V-278382,medium,SV-278382r1259863,NGNX-APP-000140,Unclass,,,The NGINX service account must be configured to not have shell access.,"Set a nonlogin shell for the nginx user:
+
+sudo usermod -s /sbin/nologin nginx","To mitigate the risk of unauthorized access to sensitive information by entities that have been issued certificates by DoW-approved PKIs, all DoW systems (e.g., networks, web servers, and web portals) must be properly configured to incorporate access control methods that do not rely solely on the possession of a certificate for access. Successful authentication must not automatically give an entity access to an asset or security boundary. Authorization procedures and controls must be implemented to ensure each authenticated entity also has a validated and current authorization. Authorization is the process of determining whether an entity, once authenticated, is permitted to access a specific asset. Information systems use access control policies and enforcement mechanisms to implement this requirement. 
+
+Access control policies include identity-based policies, role-based policies, and attribute-based policies. Access enforcement mechanisms include access control lists, access control matrices, and cryptography. These policies and mechanisms must be employed by the application to control access between users (or processes acting on behalf of users) and objects (e.g., devices, files, records, processes, programs, and domains) in the information system. 
+
+This requirement is applicable to access control enforcement applications (e.g., authentication servers) and other applications that perform information and system access control functions.","CCI-000213
+Enforce approved authorizations for logical access to information and system resources in accordance with applicable access control policies.
+NIST SP 800-53::AC-3
+NIST SP 800-53A::AC-3.1
+NIST SP 800-53 Revision 4::AC-3
+NIST SP 800-53 Revision 5::AC-3",,"Determine the path to NGINX config file(s):
+
+nginx -qT | grep ""# configuration""
+# configuration file /etc/nginx/nginx.conf:
+
+Note: The default NGINX configuration is ""/etc/nginx/nginx.conf"", though various files may also be included.
+
+Identify the NGINX runtime user:
+
+grep -E '^\s*user\s+' /etc/nginx/nginx.conf
+
+Expected output (example):
+
+user nginx;
+
+Verify the user has no login shell:
+
+getent passwd nginx
+
+Expected output:
+
+nginx:x:998:998:Nginx user:/nonexistent:/sbin/nologin
+
+Ensure the shell is ""/sbin/nologin"", ""/usr/sbin/nologin"", or ""/bin/false"".
+
+If the NGINX runtime user has shell access, this is a finding.",F5_NGINX__STIG.xml:,,10,,,false,,,,,,,Not a Finding,No change.,www-data service account shell is /usr/sbin/nologin.,,,,10.20.10.105,02:4D:48:00:00:05,MH-LT-005,Windows
+Application Security and Development,Application_Security_Development_STIG,Release: 5 Benchmark Date: 30 Sep 2026,6,V-222425,high,SV-222425r1263530,APSC-DV-000460,Unclass,,,The application must enforce approved authorizations for logical access to information and system resources in accordance with applicable access control policies.,Design or configure the application to enforce access to application resources.,"To mitigate the risk of unauthorized access to sensitive information by entities that have been issued certificates by DoW-approved PKIs, all DoW systems (e.g., networks, web servers, and web portals) must be properly configured to incorporate access control methods that do not rely solely on the possession of a certificate for access. 
+
+Successful authentication must not automatically give an entity access to a restricted asset or security boundary.
+
+Authorization procedures and controls must be implemented to ensure each authenticated entity also has a validated and current authorization.
+
+Authorization is the process of determining whether an entity, once authenticated, is permitted to access a specific asset.
+
+Information systems use access control policies and enforcement mechanisms to implement this requirement.
+
+Access control policies include identity-based policies, role-based policies, and attribute-based policies.
+
+Access enforcement mechanisms include access control lists, access control matrices, and cryptography.
+
+These policies and mechanisms must be employed by the application to control access between users (or processes acting on behalf of users) and objects (e.g., devices, files, records, processes, programs, and domains) in the information system.
+
+This requirement is applicable to access control enforcement applications (e.g., authentication servers) and other applications that perform information and system access control functions.","CCI-000213
+Enforce approved authorizations for logical access to information and system resources in accordance with applicable access control policies.
+NIST SP 800-53::AC-3
+NIST SP 800-53A::AC-3.1
+NIST SP 800-53 Revision 4::AC-3
+NIST SP 800-53 Revision 5::AC-3",,"Review the application documentation and interview the application administrator.
+
+Review application data protection requirements.
+
+Identify application resources that require protection and authentication over and above the authentication required to access the application itself.
+
+This can be access to a URL, a folder, a file, a process or a database record that should only be available to certain individuals.
+
+Identify the access control methods utilized by the application in order to control access to the resource.
+
+Examples include Role-Based Access Control policies (RBAC).
+
+Using RBAC as an example, utilize a test account placed into a test role.
+
+Set a protection control on a resource and explicitly deny access to the role assigned to the test user account.
+
+Try to access an application resource that is not configured to allow access. Access should be denied.
+
+If the enforcement of configured access restrictions is not performed, this is a finding.",Application_Security_and_Development_STIG.xml:,,10,,,false,,,,,,,Not Reviewed,Review APSC-DV-000460 with application maintainer.,Not checked. Application design/test evidence needed.,,,,10.20.10.105,02:4D:48:00:00:05,MH-LT-005,Windows
+Canonical Ubuntu 24.04 LTS,CAN_Ubuntu_24-04_STIG,Release: 7 Benchmark Date: 30 Sep 2026,1,V-270675,high,SV-270675r1268226,UBTU-24-102000,Unclass,,,Ubuntu 24.04 LTS when booted must require authentication upon booting into single-user and maintenance modes.,"Configure the system to require a password for authentication upon booting into single-user and maintenance modes. 
+ 
+Generate an encrypted (grub) password for root with the following command: 
+ 
+$ grub-mkpasswd-pbkdf2 
+Enter Password: 
+Reenter Password: 
+PBKDF2 hash of your password is grub.pbkdf2.sha512.10000.MFU48934NJD84NF8NSD39993JDHF84NG 
+ 
+Using the hash from the output, modify the ""/etc/grub.d/40_custom"" file with the following command to add a boot password: 
+ 
+$ sudo sed -i '$i set superusers=\""root\""\npassword_pbkdf2 root <hash>' /etc/grub.d/40_custom 
+ 
+where <hash> is the hash generated by grub-mkpasswd-pbkdf2 command. 
+ 
+Generate an updated ""grub.conf"" file with the new password by using the following command: 
+ 
+$ sudo update-grub","To mitigate the risk of unauthorized access to sensitive information by entities that have been issued certificates by DoW-approved PKIs, all DoW systems (e.g., web servers and web portals) must be properly configured to incorporate access control methods that do not rely solely on the possession of a certificate for access.  
+ 
+Successful authentication must not automatically give an entity access to an asset or security boundary. Authorization procedures and controls must be implemented to ensure each authenticated entity also has a validated and current authorization. Authorization is the process of determining whether an entity, once authenticated, is permitted to access a specific asset. Information systems use access control policies and enforcement mechanisms to implement this requirement. 
+ 
+Access control policies include identity-based policies, role-based policies, and attribute-based policies. Access enforcement mechanisms include access control lists, access control matrices, and cryptography. These policies and mechanisms must be employed by the application to control access between users (or processes acting on behalf of users) and objects (e.g., devices, files, records, processes, programs, and domains) in the information system.","CCI-000213
+Enforce approved authorizations for logical access to information and system resources in accordance with applicable access control policies.
+NIST SP 800-53::AC-3
+NIST SP 800-53A::AC-3.1
+NIST SP 800-53 Revision 4::AC-3
+NIST SP 800-53 Revision 5::AC-3",,"Verify Ubuntu 24.04 LTS requires a password for authentication upon booting into single-user and maintenance modes with the following command: 
+ 
+$ sudo grep -i password /boot/grub/grub.cfg 
+password_pbkdf2 root grub.pbkdf2.sha512.10000.MFU48934NJA87HF8NSD34493GDHF84NG 
+ 
+If the root password entry does not begin with ""password_pbkdf2"", this is a finding.",Canonical_Ubuntu_24.04_LTS_STIG.xml:,,10,,,false,,,,,,,Not Reviewed,Review UBTU-24-102000 with hosting provider.,Setting or supporting evidence not checked.,,,,10.20.10.105,02:4D:48:00:00:05,MH-LT-005,Windows
+Database Security Requirements Guide,Database_Generic,Release: 6 Benchmark Date: 30 Sep 2026,4,V-206521,high,SV-206521r1268161,SRG-APP-000033-DB-000084,Unclass,,,The DBMS must enforce approved authorizations for logical access to information and system resources in accordance with applicable access control policies.,"Configure the DBMS settings and access controls to permit user access only to objects and data that the user is authorized to view or interact with, and to prevent access to all other objects and data.","Authentication with a DoW-approved PKI certificate does not necessarily imply authorization to access the DBMS. To mitigate the risk of unauthorized access to sensitive information by entities that have been issued certificates by DoW-approved PKIs, all DoW systems, including databases, must be properly configured to implement access control policies. 
+
+Successful authentication must not automatically give an entity access to an asset or security boundary. Authorization procedures and controls must be implemented to ensure each authenticated entity also has a validated and current authorization. Authorization is the process of determining whether an entity, once authenticated, is permitted to access a specific asset. Information systems use access control policies and enforcement mechanisms to implement this requirement. 
+
+Access control policies include identity-based policies, role-based policies, and attribute-based policies. Access enforcement mechanisms include access control lists, access control matrices, and cryptography. These policies and mechanisms must be employed by the application to control access between users (or processes acting on behalf of users) and objects (e.g., devices, files, records, processes, programs, and domains) in the information system. 
+
+This requirement is applicable to access control enforcement applications, a category that includes database management systems. If the DBMS does not follow applicable policy when approving access, it may be in conflict with networks or other applications in the information system. This may result in users either gaining or being denied access inappropriately and in conflict with applicable policy.
+
+This requirement also applies to Zero Trust initiatives.","CCI-000213
+Enforce approved authorizations for logical access to information and system resources in accordance with applicable access control policies.
+NIST SP 800-53::AC-3
+NIST SP 800-53A::AC-3.1
+NIST SP 800-53 Revision 4::AC-3
+NIST SP 800-53 Revision 5::AC-3",,"Check DBMS settings to determine whether users are restricted from accessing objects and data they are not authorized to access.
+
+If appropriate access controls are not implemented to restrict access to authorized users and to restrict the access of those users to objects and data they are authorized to see, this is a finding.",Database_Generic_SRG.xml:,,10,,,false,,,,,,,Not Reviewed,Need PostgreSQL implementation evidence for SRG-APP-000033-DB-000084.,Database-specific check not completed.,,,,10.20.10.105,02:4D:48:00:00:05,MH-LT-005,Windows
+Microsoft Windows 11,Microsoft_Windows_11_STIG,Release: 11 Benchmark Date: 30 Sep 2026,2,V-253265,high,SV-253265r1268226,WN11-00-000050,Unclass,,,Local volumes must be formatted using NTFS.,Format all local volumes to use NTFS.,"The ability to set access permissions and auditing is critical to maintaining the security and proper access controls of a system. To support this, volumes must be formatted using the NTFS file system.","CCI-000213
+Enforce approved authorizations for logical access to information and system resources in accordance with applicable access control policies.
+NIST SP 800-53::AC-3
+NIST SP 800-53A::AC-3.1
+NIST SP 800-53 Revision 4::AC-3
+NIST SP 800-53 Revision 5::AC-3",,"Run ""Computer Management"".
+Navigate to Storage >> Disk Management.
+
+If the ""File System"" column does not indicate ""NTFS"" for each volume assigned a drive letter, this is a finding.
+
+This does not apply to system partitions such the Recovery and EFI System Partition.",Microsoft_Windows_11__STIG.xml:,,10,,,false,,,,,,,Not a Finding,Required local policy/configuration set.,Checked. Local volumes required to be formatted using NTFS.,,,,10.20.10.105,02:4D:48:00:00:05,MH-LT-005,Windows
+Microsoft Windows 11,Microsoft_Windows_11_STIG,Release: 11 Benchmark Date: 30 Sep 2026,2,V-253480,medium,SV-253480r1268226,WN11-UR-000010,Unclass,,,"The ""Access this computer from the network"" user right must only be assigned to the Administrators and Remote Desktop Users groups.","Configure the policy value for Computer Configuration >> Windows Settings >> Security Settings >> Local Policies >> User Rights Assignment >> ""Access this computer from the network"" to only include the following groups or accounts:
+
+Administrators  
+Remote Desktop Users","Inappropriate granting of user rights can provide system, administrative, and other high-level capabilities.
+
+Accounts with the ""Access this computer from the network"" user right may access resources on the system, and must be limited to those that require it.","CCI-000213
+Enforce approved authorizations for logical access to information and system resources in accordance with applicable access control policies.
+NIST SP 800-53::AC-3
+NIST SP 800-53A::AC-3.1
+NIST SP 800-53 Revision 4::AC-3
+NIST SP 800-53 Revision 5::AC-3",,"Verify the effective setting in Local Group Policy Editor.
+Run ""gpedit.msc"".
+
+Navigate to Local Computer Policy >> Computer Configuration >> Windows Settings >> Security Settings >> Local Policies >> User Rights Assignment.
+
+If any groups or accounts other than the following are granted the ""Access this computer from the network"" user right, this is a finding:
+
+Administrators
+Remote Desktop Users
+
+If a domain application account such as for a management tool requires this user right, this would not be a finding.
+
+Vendor documentation must support the requirement for having the user right.
+
+The requirement must be documented with the ISSO.
+
+The application account, managed at the domain level, must meet requirements for application account passwords, such as length and frequency of changes as defined in the Windows Server STIGs.",Microsoft_Windows_11__STIG.xml:,,10,,,false,,,,,,,Not a Finding,Required local policy/configuration set.,"Checked. The ""Access this computer from the network"" user right required to only be assigned to the Administrators and Remote Desktop Users groups.",,,,10.20.10.105,02:4D:48:00:00:05,MH-LT-005,Windows
+Microsoft Windows 11,Microsoft_Windows_11_STIG,Release: 11 Benchmark Date: 30 Sep 2026,2,V-253482,medium,SV-253482r1268226,WN11-UR-000025,Unclass,,,"The ""Allow log on locally"" user right must only be assigned to the Administrators and Users groups.","Configure the policy value for Computer Configuration >> Windows Settings >> Security Settings >> Local Policies >> User Rights Assignment >> ""Allow log on locally"" to only include the following groups or accounts:
+
+Administrators
+Users","Inappropriate granting of user rights can provide system, administrative, and other high-level capabilities.
+
+Accounts with the ""Allow log on locally"" user right can log on interactively to a system.","CCI-000213
+Enforce approved authorizations for logical access to information and system resources in accordance with applicable access control policies.
+NIST SP 800-53::AC-3
+NIST SP 800-53A::AC-3.1
+NIST SP 800-53 Revision 4::AC-3
+NIST SP 800-53 Revision 5::AC-3",,"Verify the effective setting in Local Group Policy Editor.
+
+Run ""gpedit.msc"".
+
+Navigate to Local Computer Policy >> Computer Configuration >> Windows Settings >> Security Settings >> Local Policies >> User Rights Assignment.
+
+If any groups or accounts other than the following are granted the ""Allow log on locally"" user right, this is a finding:
+
+Administrators
+Users",Microsoft_Windows_11__STIG.xml:,,10,,,false,,,,,,,Not a Finding,Required local policy/configuration set.,"Checked. The ""Allow log on locally"" user right required to only be assigned to the Administrators and Users groups.",,,,10.20.10.105,02:4D:48:00:00:05,MH-LT-005,Windows
+Microsoft Windows 11,Microsoft_Windows_11_STIG,Release: 11 Benchmark Date: 30 Sep 2026,2,V-253491,medium,SV-253491r1268226,WN11-UR-000070,Unclass,,,"The ""Deny access to this computer from the network"" user right on workstations must be configured to prevent access from highly privileged domain accounts and local accounts on domain systems and unauthenticated access on all systems.","Configure the policy value for Computer Configuration >> Windows Settings >> Security Settings >> Local Policies >> User Rights Assignment >> ""Deny access to this computer from the network"" to include the following:
+
+Domain Systems Only:
+Enterprise Admins group
+Domain Admins group
+Local account (see Note below)
+
+All Systems:
+Guests group
+
+Privileged Access Workstations (PAWs) dedicated to the management of Active Directory are exempt from denying the Enterprise Admins and Domain Admins groups. (See the Windows Privileged Access Workstation STIG for PAW requirements.)
+
+Note: ""Local account"" is a built-in security group used to assign user rights and permissions to all local accounts.","Inappropriate granting of user rights can provide system, administrative, and other high-level capabilities.
+
+The ""Deny access to this computer from the network"" right defines the accounts that are prevented from logging on from the network.
+
+In an Active Directory Domain, denying logons to the Enterprise Admins and Domain Admins groups on lower trust systems helps mitigate the risk of privilege escalation from credential theft attacks, which could lead to the compromise of an entire domain.
+
+Local accounts on domain-joined systems must also be assigned this right to decrease the risk of lateral movement resulting from credential theft attacks.
+
+The Guests group must be assigned this right to prevent unauthenticated access.","CCI-000213
+Enforce approved authorizations for logical access to information and system resources in accordance with applicable access control policies.
+NIST SP 800-53::AC-3
+NIST SP 800-53A::AC-3.1
+NIST SP 800-53 Revision 4::AC-3
+NIST SP 800-53 Revision 5::AC-3",,"Verify the effective setting in Local Group Policy Editor.
+
+Run ""gpedit.msc"".
+
+Navigate to Local Computer Policy >> Computer Configuration >> Windows Settings >> Security Settings >> Local Policies >> User Rights Assignment.
+
+If the following groups or accounts are not defined for the ""Deny access to this computer from the network"" right, this is a finding:
+
+Domain Systems Only:
+Enterprise Admins group
+Domain Admins group
+Local account (see Note below)
+
+All Systems:
+Guests group
+
+Privileged Access Workstations (PAWs) dedicated to the management of Active Directory are exempt from denying the Enterprise Admins and Domain Admins groups. (See the Windows Privileged Access Workstation STIG for PAW requirements.)
+
+Note: ""Local account"" is a built-in security group used to assign user rights and permissions to all local accounts.",Microsoft_Windows_11__STIG.xml:,,10,,,false,,,,,,,Not Reviewed,Inventory lists Entra ID; no AD domain is assumed.,AD-specific applicability not established.,,,,10.20.10.105,02:4D:48:00:00:05,MH-LT-005,Windows
+Microsoft Windows 11,Microsoft_Windows_11_STIG,Release: 11 Benchmark Date: 30 Sep 2026,2,V-253492,medium,SV-253492r1268226,WN11-UR-000075,Unclass,,,"The ""Deny log on as a batch job"" user right on domain-joined workstations must be configured to prevent access from highly privileged domain accounts.","This requirement is applicable to domain-joined systems, for standalone systems this is NA.
+
+Configure the policy value for Computer Configuration >> Windows Settings >> Security Settings >> Local Policies >> User Rights Assignment >> ""Deny log on as a batch job"" to include the following:
+
+Domain Systems Only:
+Enterprise Admin Group
+Domain Admin Group","Inappropriate granting of user rights can provide system, administrative, and other high-level capabilities.
+
+The ""Deny log on as a batch job"" right defines accounts that are prevented from logging on to the system as a batch job, such as Task Scheduler.
+
+In an Active Directory Domain, denying logons to the Enterprise Admins and Domain Admins groups on lower trust systems helps mitigate the risk of privilege escalation from credential theft attacks which could lead to the compromise of an entire domain.","CCI-000213
+Enforce approved authorizations for logical access to information and system resources in accordance with applicable access control policies.
+NIST SP 800-53::AC-3
+NIST SP 800-53A::AC-3.1
+NIST SP 800-53 Revision 4::AC-3
+NIST SP 800-53 Revision 5::AC-3",,"This requirement is applicable to domain-joined systems, for standalone systems this is NA.
+
+Verify the effective setting in Local Group Policy Editor.
+Run ""gpedit.msc"".
+
+Navigate to Local Computer Policy >> Computer Configuration >> Windows Settings >> Security Settings >> Local Policies >> User Rights Assignment.
+
+If the following groups or accounts are not defined for the ""Deny log on as a batch job"" right, this is a finding:
+
+Domain Systems Only:
+Enterprise Admin Group
+Domain Admin Group",Microsoft_Windows_11__STIG.xml:,,10,,,false,,,,,,,Not Reviewed,Inventory lists Entra ID; no AD domain is assumed.,AD-specific applicability not established.,,,,10.20.10.105,02:4D:48:00:00:05,MH-LT-005,Windows
+Microsoft Windows 11,Microsoft_Windows_11_STIG,Release: 11 Benchmark Date: 30 Sep 2026,2,V-253493,medium,SV-253493r1268226,WN11-UR-000080,Unclass,,,"The ""Deny log on as a service"" user right on Windows 11 domain-joined workstations must be configured to prevent access from highly privileged domain accounts.","This requirement is applicable to domain-joined systems, for standalone systems this is NA.
+
+Configure the policy value for Computer Configuration >> Windows Settings >> Security Settings >> Local Policies >> User Rights Assignment >> ""Deny log on as a service"" to include the following:
+
+Domain Systems Only:
+Enterprise Admins Group
+Domain Admins Group","Inappropriate granting of user rights can provide system, administrative, and other high-level capabilities.
+
+The ""Deny log on as a service"" right defines accounts that are denied log on as a service.
+
+In an Active Directory Domain, denying logons to the Enterprise Admins and Domain Admins groups on lower trust systems helps mitigate the risk of privilege escalation from credential theft attacks which could lead to the compromise of an entire domain.
+
+Incorrect configurations could prevent services from starting and result in a DoS.","CCI-000213
+Enforce approved authorizations for logical access to information and system resources in accordance with applicable access control policies.
+NIST SP 800-53::AC-3
+NIST SP 800-53A::AC-3.1
+NIST SP 800-53 Revision 4::AC-3
+NIST SP 800-53 Revision 5::AC-3",,"This requirement is applicable to domain-joined systems, for standalone systems this is NA.
+
+Verify the effective setting in Local Group Policy Editor.
+Run ""gpedit.msc"".
+
+Navigate to Local Computer Policy >> Computer Configuration >> Windows Settings >> Security Settings >> Local Policies >> User Rights Assignment.
+
+If the following groups or accounts are not defined for the ""Deny log on as a service"" right , this is a finding:
+
+Domain Systems Only:
+Enterprise Admins Group
+Domain Admins Group",Microsoft_Windows_11__STIG.xml:,,10,,,false,,,,,,,Not Reviewed,Confirm scope/tailoring and required validation evidence.,Literal government-specific requirement not resolved.,,,,10.20.10.105,02:4D:48:00:00:05,MH-LT-005,Windows
+Microsoft Windows 11,Microsoft_Windows_11_STIG,Release: 11 Benchmark Date: 30 Sep 2026,2,V-253494,medium,SV-253494r1268226,WN11-UR-000085,Unclass,,,"The ""Deny log on locally"" user right on workstations must be configured to prevent access from highly privileged domain accounts on domain systems and unauthenticated access on all systems.","Configure the policy value for Computer Configuration >> Windows Settings >> Security Settings >> Local Policies >> User Rights Assignment >> ""Deny log on locally"" to include the following:
+
+Domain Systems Only:
+Enterprise Admins Group
+Domain Admins Group
+
+Privileged Access Workstations (PAWs) dedicated to the management of Active Directory are exempt from denying the Enterprise Admins and Domain Admins groups. (See the Windows Privileged Access Workstation STIG for PAW requirements.)
+
+All Systems:
+Guests Group","Inappropriate granting of user rights can provide system, administrative, and other high-level capabilities.
+
+The ""Deny log on locally"" right defines accounts that are prevented from logging on interactively.
+
+In an Active Directory Domain, denying logons to the Enterprise Admins and Domain Admins groups on lower trust systems helps mitigate the risk of privilege escalation from credential theft attacks, which could lead to the compromise of an entire domain.
+
+The Guests group must be assigned this right to prevent unauthenticated access.","CCI-000213
+Enforce approved authorizations for logical access to information and system resources in accordance with applicable access control policies.
+NIST SP 800-53::AC-3
+NIST SP 800-53A::AC-3.1
+NIST SP 800-53 Revision 4::AC-3
+NIST SP 800-53 Revision 5::AC-3",,"Verify the effective setting in Local Group Policy Editor.
+
+Run ""gpedit.msc"".
+
+Navigate to Local Computer Policy >> Computer Configuration >> Windows Settings >> Security Settings >> Local Policies >> User Rights Assignment.
+
+If the following groups or accounts are not defined for the ""Deny log on locally"" right, this is a finding.
+
+Domain Systems Only:
+Enterprise Admins Group
+Domain Admins Group
+
+Privileged Access Workstations (PAWs) dedicated to the management of Active Directory are exempt from denying the Enterprise Admins and Domain Admins groups. (See the Windows Privileged Access Workstation STIG for PAW requirements.)
+
+All Systems:
+Guests Group",Microsoft_Windows_11__STIG.xml:,,10,,,false,,,,,,,Not Reviewed,Inventory lists Entra ID; no AD domain is assumed.,AD-specific applicability not established.,,,,10.20.10.105,02:4D:48:00:00:05,MH-LT-005,Windows
+Microsoft Windows 11,Microsoft_Windows_11_STIG,Release: 11 Benchmark Date: 30 Sep 2026,2,V-253495,medium,SV-253495r1268226,WN11-UR-000090,Unclass,,,"The ""Deny log on through Remote Desktop Services"" user right on Windows 11 workstations must be configured to prevent access from highly privileged domain accounts and local accounts on domain systems and unauthenticated access on all systems.","Configure the policy value for Computer Configuration >> Windows Settings >> Security Settings >> Local Policies >> User Rights Assignment >> ""Deny log on through Remote Desktop Services"" to include the following:
+
+If Remote Desktop Services is not used by the organization, assign the Everyone group this right to prevent all access.
+
+Domain Systems Only:
+Enterprise Admins group
+Domain Admins group
+Local account (see Note below)
+
+All Systems:
+Guests group
+
+Privileged Access Workstations (PAWs) dedicated to the management of Active Directory are exempt from denying the Enterprise Admins and Domain Admins groups. (See the Windows Privileged Access Workstation STIG for PAW requirements.)
+
+Note: ""Local account"" is a built-in security group used to assign user rights and permissions to all local accounts.","Inappropriate granting of user rights can provide system, administrative, and other high-level capabilities.
+
+The ""Deny log on through Remote Desktop Services"" right defines the accounts that are prevented from logging on using Remote Desktop Services.
+
+If Remote Desktop Services is not used by the organization, the Everyone group must be assigned this right to prevent all access.
+
+In an Active Directory Domain, denying logons to the Enterprise Admins and Domain Admins groups on lower trust systems helps mitigate the risk of privilege escalation from credential theft attacks, which could lead to the compromise of an entire domain.
+
+Local accounts on domain-joined systems must also be assigned this right to decrease the risk of lateral movement resulting from credential theft attacks.
+
+The Guests group must be assigned this right to prevent unauthenticated access.","CCI-000213
+Enforce approved authorizations for logical access to information and system resources in accordance with applicable access control policies.
+NIST SP 800-53::AC-3
+NIST SP 800-53A::AC-3.1
+NIST SP 800-53 Revision 4::AC-3
+NIST SP 800-53 Revision 5::AC-3
+CCI-002314
+Employ automated mechanisms to control remote access methods.
+NIST SP 800-53 Revision 4::AC-17 (1)
+NIST SP 800-53 Revision 5::AC-17 (1)",,"Verify the effective setting in Local Group Policy Editor.
+
+Run ""gpedit.msc"".
+
+Navigate to Local Computer Policy >> Computer Configuration >> Windows Settings >> Security Settings >> Local Policies >> User Rights Assignment.
+
+If the following groups or accounts are not defined for the ""Deny log on through Remote Desktop Services"" right, this is a finding:
+
+If Remote Desktop Services is not used by the organization, the ""Everyone"" group can replace all of the groups listed below.
+
+Domain Systems Only:
+Enterprise Admins group
+Domain Admins group
+Local account (see Note below)
+
+All Systems:
+Guests group
+
+Privileged Access Workstations (PAWs) dedicated to the management of Active Directory are exempt from denying the Enterprise Admins and Domain Admins groups. (See the Windows Privileged Access Workstation STIG for PAW requirements.)
+
+Note: ""Local account"" is a built-in security group used to assign user rights and permissions to all local accounts.",Microsoft_Windows_11__STIG.xml:,,10,,,false,,,,,,,Not Reviewed,Confirm scope/tailoring and required validation evidence.,Literal government-specific requirement not resolved.,,,,10.20.10.105,02:4D:48:00:00:05,MH-LT-005,Windows
+Microsoft Windows 11,Microsoft_Windows_11_STIG,Release: 11 Benchmark Date: 30 Sep 2026,2,V-253265,high,SV-253265r1268226,WN11-00-000050,Unclass,,,Local volumes must be formatted using NTFS.,Format all local volumes to use NTFS.,"The ability to set access permissions and auditing is critical to maintaining the security and proper access controls of a system. To support this, volumes must be formatted using the NTFS file system.","CCI-000213
+Enforce approved authorizations for logical access to information and system resources in accordance with applicable access control policies.
+NIST SP 800-53::AC-3
+NIST SP 800-53A::AC-3.1
+NIST SP 800-53 Revision 4::AC-3
+NIST SP 800-53 Revision 5::AC-3",,"Run ""Computer Management"".
+Navigate to Storage >> Disk Management.
+
+If the ""File System"" column does not indicate ""NTFS"" for each volume assigned a drive letter, this is a finding.
+
+This does not apply to system partitions such the Recovery and EFI System Partition.",Microsoft_Windows_11__STIG.xml:,,10,,,false,,,,,,,Not a Finding,Required local policy/configuration set.,Checked. Local volumes required to be formatted using NTFS.,,,,10.20.10.105,02:4D:48:00:00:05,MH-LT-005,Windows
+Microsoft Windows 11,Microsoft_Windows_11_STIG,Release: 11 Benchmark Date: 30 Sep 2026,2,V-253480,medium,SV-253480r1268226,WN11-UR-000010,Unclass,,,"The ""Access this computer from the network"" user right must only be assigned to the Administrators and Remote Desktop Users groups.","Configure the policy value for Computer Configuration >> Windows Settings >> Security Settings >> Local Policies >> User Rights Assignment >> ""Access this computer from the network"" to only include the following groups or accounts:
+
+Administrators  
+Remote Desktop Users","Inappropriate granting of user rights can provide system, administrative, and other high-level capabilities.
+
+Accounts with the ""Access this computer from the network"" user right may access resources on the system, and must be limited to those that require it.","CCI-000213
+Enforce approved authorizations for logical access to information and system resources in accordance with applicable access control policies.
+NIST SP 800-53::AC-3
+NIST SP 800-53A::AC-3.1
+NIST SP 800-53 Revision 4::AC-3
+NIST SP 800-53 Revision 5::AC-3",,"Verify the effective setting in Local Group Policy Editor.
+Run ""gpedit.msc"".
+
+Navigate to Local Computer Policy >> Computer Configuration >> Windows Settings >> Security Settings >> Local Policies >> User Rights Assignment.
+
+If any groups or accounts other than the following are granted the ""Access this computer from the network"" user right, this is a finding:
+
+Administrators
+Remote Desktop Users
+
+If a domain application account such as for a management tool requires this user right, this would not be a finding.
+
+Vendor documentation must support the requirement for having the user right.
+
+The requirement must be documented with the ISSO.
+
+The application account, managed at the domain level, must meet requirements for application account passwords, such as length and frequency of changes as defined in the Windows Server STIGs.",Microsoft_Windows_11__STIG.xml:,,10,,,false,,,,,,,Not a Finding,Required local policy/configuration set.,"Checked. The ""Access this computer from the network"" user right required to only be assigned to the Administrators and Remote Desktop Users groups.",,,,10.20.10.105,02:4D:48:00:00:05,MH-LT-005,Windows
+Microsoft Windows 11,Microsoft_Windows_11_STIG,Release: 11 Benchmark Date: 30 Sep 2026,2,V-253482,medium,SV-253482r1268226,WN11-UR-000025,Unclass,,,"The ""Allow log on locally"" user right must only be assigned to the Administrators and Users groups.","Configure the policy value for Computer Configuration >> Windows Settings >> Security Settings >> Local Policies >> User Rights Assignment >> ""Allow log on locally"" to only include the following groups or accounts:
+
+Administrators
+Users","Inappropriate granting of user rights can provide system, administrative, and other high-level capabilities.
+
+Accounts with the ""Allow log on locally"" user right can log on interactively to a system.","CCI-000213
+Enforce approved authorizations for logical access to information and system resources in accordance with applicable access control policies.
+NIST SP 800-53::AC-3
+NIST SP 800-53A::AC-3.1
+NIST SP 800-53 Revision 4::AC-3
+NIST SP 800-53 Revision 5::AC-3",,"Verify the effective setting in Local Group Policy Editor.
+
+Run ""gpedit.msc"".
+
+Navigate to Local Computer Policy >> Computer Configuration >> Windows Settings >> Security Settings >> Local Policies >> User Rights Assignment.
+
+If any groups or accounts other than the following are granted the ""Allow log on locally"" user right, this is a finding:
+
+Administrators
+Users",Microsoft_Windows_11__STIG.xml:,,10,,,false,,,,,,,Not a Finding,Required local policy/configuration set.,"Checked. The ""Allow log on locally"" user right required to only be assigned to the Administrators and Users groups.",,,,10.20.10.105,02:4D:48:00:00:05,MH-LT-005,Windows
+Microsoft Windows 11,Microsoft_Windows_11_STIG,Release: 11 Benchmark Date: 30 Sep 2026,2,V-253491,medium,SV-253491r1268226,WN11-UR-000070,Unclass,,,"The ""Deny access to this computer from the network"" user right on workstations must be configured to prevent access from highly privileged domain accounts and local accounts on domain systems and unauthenticated access on all systems.","Configure the policy value for Computer Configuration >> Windows Settings >> Security Settings >> Local Policies >> User Rights Assignment >> ""Deny access to this computer from the network"" to include the following:
+
+Domain Systems Only:
+Enterprise Admins group
+Domain Admins group
+Local account (see Note below)
+
+All Systems:
+Guests group
+
+Privileged Access Workstations (PAWs) dedicated to the management of Active Directory are exempt from denying the Enterprise Admins and Domain Admins groups. (See the Windows Privileged Access Workstation STIG for PAW requirements.)
+
+Note: ""Local account"" is a built-in security group used to assign user rights and permissions to all local accounts.","Inappropriate granting of user rights can provide system, administrative, and other high-level capabilities.
+
+The ""Deny access to this computer from the network"" right defines the accounts that are prevented from logging on from the network.
+
+In an Active Directory Domain, denying logons to the Enterprise Admins and Domain Admins groups on lower trust systems helps mitigate the risk of privilege escalation from credential theft attacks, which could lead to the compromise of an entire domain.
+
+Local accounts on domain-joined systems must also be assigned this right to decrease the risk of lateral movement resulting from credential theft attacks.
+
+The Guests group must be assigned this right to prevent unauthenticated access.","CCI-000213
+Enforce approved authorizations for logical access to information and system resources in accordance with applicable access control policies.
+NIST SP 800-53::AC-3
+NIST SP 800-53A::AC-3.1
+NIST SP 800-53 Revision 4::AC-3
+NIST SP 800-53 Revision 5::AC-3",,"Verify the effective setting in Local Group Policy Editor.
+
+Run ""gpedit.msc"".
+
+Navigate to Local Computer Policy >> Computer Configuration >> Windows Settings >> Security Settings >> Local Policies >> User Rights Assignment.
+
+If the following groups or accounts are not defined for the ""Deny access to this computer from the network"" right, this is a finding:
+
+Domain Systems Only:
+Enterprise Admins group
+Domain Admins group
+Local account (see Note below)
+
+All Systems:
+Guests group
+
+Privileged Access Workstations (PAWs) dedicated to the management of Active Directory are exempt from denying the Enterprise Admins and Domain Admins groups. (See the Windows Privileged Access Workstation STIG for PAW requirements.)
+
+Note: ""Local account"" is a built-in security group used to assign user rights and permissions to all local accounts.",Microsoft_Windows_11__STIG.xml:,,10,,,false,,,,,,,Not Reviewed,Inventory lists Entra ID; no AD domain is assumed.,AD-specific applicability not established.,,,,10.20.10.105,02:4D:48:00:00:05,MH-LT-005,Windows
+Microsoft Windows 11,Microsoft_Windows_11_STIG,Release: 11 Benchmark Date: 30 Sep 2026,2,V-253492,medium,SV-253492r1268226,WN11-UR-000075,Unclass,,,"The ""Deny log on as a batch job"" user right on domain-joined workstations must be configured to prevent access from highly privileged domain accounts.","This requirement is applicable to domain-joined systems, for standalone systems this is NA.
+
+Configure the policy value for Computer Configuration >> Windows Settings >> Security Settings >> Local Policies >> User Rights Assignment >> ""Deny log on as a batch job"" to include the following:
+
+Domain Systems Only:
+Enterprise Admin Group
+Domain Admin Group","Inappropriate granting of user rights can provide system, administrative, and other high-level capabilities.
+
+The ""Deny log on as a batch job"" right defines accounts that are prevented from logging on to the system as a batch job, such as Task Scheduler.
+
+In an Active Directory Domain, denying logons to the Enterprise Admins and Domain Admins groups on lower trust systems helps mitigate the risk of privilege escalation from credential theft attacks which could lead to the compromise of an entire domain.","CCI-000213
+Enforce approved authorizations for logical access to information and system resources in accordance with applicable access control policies.
+NIST SP 800-53::AC-3
+NIST SP 800-53A::AC-3.1
+NIST SP 800-53 Revision 4::AC-3
+NIST SP 800-53 Revision 5::AC-3",,"This requirement is applicable to domain-joined systems, for standalone systems this is NA.
+
+Verify the effective setting in Local Group Policy Editor.
+Run ""gpedit.msc"".
+
+Navigate to Local Computer Policy >> Computer Configuration >> Windows Settings >> Security Settings >> Local Policies >> User Rights Assignment.
+
+If the following groups or accounts are not defined for the ""Deny log on as a batch job"" right, this is a finding:
+
+Domain Systems Only:
+Enterprise Admin Group
+Domain Admin Group",Microsoft_Windows_11__STIG.xml:,,10,,,false,,,,,,,Not Reviewed,Inventory lists Entra ID; no AD domain is assumed.,AD-specific applicability not established.,,,,10.20.10.105,02:4D:48:00:00:05,MH-LT-005,Windows
+Microsoft Windows 11,Microsoft_Windows_11_STIG,Release: 11 Benchmark Date: 30 Sep 2026,2,V-253493,medium,SV-253493r1268226,WN11-UR-000080,Unclass,,,"The ""Deny log on as a service"" user right on Windows 11 domain-joined workstations must be configured to prevent access from highly privileged domain accounts.","This requirement is applicable to domain-joined systems, for standalone systems this is NA.
+
+Configure the policy value for Computer Configuration >> Windows Settings >> Security Settings >> Local Policies >> User Rights Assignment >> ""Deny log on as a service"" to include the following:
+
+Domain Systems Only:
+Enterprise Admins Group
+Domain Admins Group","Inappropriate granting of user rights can provide system, administrative, and other high-level capabilities.
+
+The ""Deny log on as a service"" right defines accounts that are denied log on as a service.
+
+In an Active Directory Domain, denying logons to the Enterprise Admins and Domain Admins groups on lower trust systems helps mitigate the risk of privilege escalation from credential theft attacks which could lead to the compromise of an entire domain.
+
+Incorrect configurations could prevent services from starting and result in a DoS.","CCI-000213
+Enforce approved authorizations for logical access to information and system resources in accordance with applicable access control policies.
+NIST SP 800-53::AC-3
+NIST SP 800-53A::AC-3.1
+NIST SP 800-53 Revision 4::AC-3
+NIST SP 800-53 Revision 5::AC-3",,"This requirement is applicable to domain-joined systems, for standalone systems this is NA.
+
+Verify the effective setting in Local Group Policy Editor.
+Run ""gpedit.msc"".
+
+Navigate to Local Computer Policy >> Computer Configuration >> Windows Settings >> Security Settings >> Local Policies >> User Rights Assignment.
+
+If the following groups or accounts are not defined for the ""Deny log on as a service"" right , this is a finding:
+
+Domain Systems Only:
+Enterprise Admins Group
+Domain Admins Group",Microsoft_Windows_11__STIG.xml:,,10,,,false,,,,,,,Not Reviewed,Confirm scope/tailoring and required validation evidence.,Literal government-specific requirement not resolved.,,,,10.20.10.105,02:4D:48:00:00:05,MH-LT-005,Windows
+Microsoft Windows 11,Microsoft_Windows_11_STIG,Release: 11 Benchmark Date: 30 Sep 2026,2,V-253494,medium,SV-253494r1268226,WN11-UR-000085,Unclass,,,"The ""Deny log on locally"" user right on workstations must be configured to prevent access from highly privileged domain accounts on domain systems and unauthenticated access on all systems.","Configure the policy value for Computer Configuration >> Windows Settings >> Security Settings >> Local Policies >> User Rights Assignment >> ""Deny log on locally"" to include the following:
+
+Domain Systems Only:
+Enterprise Admins Group
+Domain Admins Group
+
+Privileged Access Workstations (PAWs) dedicated to the management of Active Directory are exempt from denying the Enterprise Admins and Domain Admins groups. (See the Windows Privileged Access Workstation STIG for PAW requirements.)
+
+All Systems:
+Guests Group","Inappropriate granting of user rights can provide system, administrative, and other high-level capabilities.
+
+The ""Deny log on locally"" right defines accounts that are prevented from logging on interactively.
+
+In an Active Directory Domain, denying logons to the Enterprise Admins and Domain Admins groups on lower trust systems helps mitigate the risk of privilege escalation from credential theft attacks, which could lead to the compromise of an entire domain.
+
+The Guests group must be assigned this right to prevent unauthenticated access.","CCI-000213
+Enforce approved authorizations for logical access to information and system resources in accordance with applicable access control policies.
+NIST SP 800-53::AC-3
+NIST SP 800-53A::AC-3.1
+NIST SP 800-53 Revision 4::AC-3
+NIST SP 800-53 Revision 5::AC-3",,"Verify the effective setting in Local Group Policy Editor.
+
+Run ""gpedit.msc"".
+
+Navigate to Local Computer Policy >> Computer Configuration >> Windows Settings >> Security Settings >> Local Policies >> User Rights Assignment.
+
+If the following groups or accounts are not defined for the ""Deny log on locally"" right, this is a finding.
+
+Domain Systems Only:
+Enterprise Admins Group
+Domain Admins Group
+
+Privileged Access Workstations (PAWs) dedicated to the management of Active Directory are exempt from denying the Enterprise Admins and Domain Admins groups. (See the Windows Privileged Access Workstation STIG for PAW requirements.)
+
+All Systems:
+Guests Group",Microsoft_Windows_11__STIG.xml:,,10,,,false,,,,,,,Not Reviewed,Inventory lists Entra ID; no AD domain is assumed.,AD-specific applicability not established.,,,,10.20.10.105,02:4D:48:00:00:05,MH-LT-005,Windows
+Microsoft Windows 11,Microsoft_Windows_11_STIG,Release: 11 Benchmark Date: 30 Sep 2026,2,V-253495,medium,SV-253495r1268226,WN11-UR-000090,Unclass,,,"The ""Deny log on through Remote Desktop Services"" user right on Windows 11 workstations must be configured to prevent access from highly privileged domain accounts and local accounts on domain systems and unauthenticated access on all systems.","Configure the policy value for Computer Configuration >> Windows Settings >> Security Settings >> Local Policies >> User Rights Assignment >> ""Deny log on through Remote Desktop Services"" to include the following:
+
+If Remote Desktop Services is not used by the organization, assign the Everyone group this right to prevent all access.
+
+Domain Systems Only:
+Enterprise Admins group
+Domain Admins group
+Local account (see Note below)
+
+All Systems:
+Guests group
+
+Privileged Access Workstations (PAWs) dedicated to the management of Active Directory are exempt from denying the Enterprise Admins and Domain Admins groups. (See the Windows Privileged Access Workstation STIG for PAW requirements.)
+
+Note: ""Local account"" is a built-in security group used to assign user rights and permissions to all local accounts.","Inappropriate granting of user rights can provide system, administrative, and other high-level capabilities.
+
+The ""Deny log on through Remote Desktop Services"" right defines the accounts that are prevented from logging on using Remote Desktop Services.
+
+If Remote Desktop Services is not used by the organization, the Everyone group must be assigned this right to prevent all access.
+
+In an Active Directory Domain, denying logons to the Enterprise Admins and Domain Admins groups on lower trust systems helps mitigate the risk of privilege escalation from credential theft attacks, which could lead to the compromise of an entire domain.
+
+Local accounts on domain-joined systems must also be assigned this right to decrease the risk of lateral movement resulting from credential theft attacks.
+
+The Guests group must be assigned this right to prevent unauthenticated access.","CCI-000213
+Enforce approved authorizations for logical access to information and system resources in accordance with applicable access control policies.
+NIST SP 800-53::AC-3
+NIST SP 800-53A::AC-3.1
+NIST SP 800-53 Revision 4::AC-3
+NIST SP 800-53 Revision 5::AC-3
+CCI-002314
+Employ automated mechanisms to control remote access methods.
+NIST SP 800-53 Revision 4::AC-17 (1)
+NIST SP 800-53 Revision 5::AC-17 (1)",,"Verify the effective setting in Local Group Policy Editor.
+
+Run ""gpedit.msc"".
+
+Navigate to Local Computer Policy >> Computer Configuration >> Windows Settings >> Security Settings >> Local Policies >> User Rights Assignment.
+
+If the following groups or accounts are not defined for the ""Deny log on through Remote Desktop Services"" right, this is a finding:
+
+If Remote Desktop Services is not used by the organization, the ""Everyone"" group can replace all of the groups listed below.
+
+Domain Systems Only:
+Enterprise Admins group
+Domain Admins group
+Local account (see Note below)
+
+All Systems:
+Guests group
+
+Privileged Access Workstations (PAWs) dedicated to the management of Active Directory are exempt from denying the Enterprise Admins and Domain Admins groups. (See the Windows Privileged Access Workstation STIG for PAW requirements.)
+
+Note: ""Local account"" is a built-in security group used to assign user rights and permissions to all local accounts.",Microsoft_Windows_11__STIG.xml:,,10,,,false,,,,,,,Not Reviewed,Confirm scope/tailoring and required validation evidence.,Literal government-specific requirement not resolved.,,,,10.20.10.105,02:4D:48:00:00:05,MH-LT-005,Windows
+Microsoft Windows 11,Microsoft_Windows_11_STIG,Release: 11 Benchmark Date: 30 Sep 2026,2,V-253265,high,SV-253265r1268226,WN11-00-000050,Unclass,,,Local volumes must be formatted using NTFS.,Format all local volumes to use NTFS.,"The ability to set access permissions and auditing is critical to maintaining the security and proper access controls of a system. To support this, volumes must be formatted using the NTFS file system.","CCI-000213
+Enforce approved authorizations for logical access to information and system resources in accordance with applicable access control policies.
+NIST SP 800-53::AC-3
+NIST SP 800-53A::AC-3.1
+NIST SP 800-53 Revision 4::AC-3
+NIST SP 800-53 Revision 5::AC-3",,"Run ""Computer Management"".
+Navigate to Storage >> Disk Management.
+
+If the ""File System"" column does not indicate ""NTFS"" for each volume assigned a drive letter, this is a finding.
+
+This does not apply to system partitions such the Recovery and EFI System Partition.",Microsoft_Windows_11__STIG.xml:,,10,,,false,,,,,,,Not a Finding,Required local policy/configuration set.,Checked. Local volumes required to be formatted using NTFS.,,,,10.20.10.105,02:4D:48:00:00:05,MH-LT-005,Windows
+Microsoft Windows 11,Microsoft_Windows_11_STIG,Release: 11 Benchmark Date: 30 Sep 2026,2,V-253480,medium,SV-253480r1268226,WN11-UR-000010,Unclass,,,"The ""Access this computer from the network"" user right must only be assigned to the Administrators and Remote Desktop Users groups.","Configure the policy value for Computer Configuration >> Windows Settings >> Security Settings >> Local Policies >> User Rights Assignment >> ""Access this computer from the network"" to only include the following groups or accounts:
+
+Administrators  
+Remote Desktop Users","Inappropriate granting of user rights can provide system, administrative, and other high-level capabilities.
+
+Accounts with the ""Access this computer from the network"" user right may access resources on the system, and must be limited to those that require it.","CCI-000213
+Enforce approved authorizations for logical access to information and system resources in accordance with applicable access control policies.
+NIST SP 800-53::AC-3
+NIST SP 800-53A::AC-3.1
+NIST SP 800-53 Revision 4::AC-3
+NIST SP 800-53 Revision 5::AC-3",,"Verify the effective setting in Local Group Policy Editor.
+Run ""gpedit.msc"".
+
+Navigate to Local Computer Policy >> Computer Configuration >> Windows Settings >> Security Settings >> Local Policies >> User Rights Assignment.
+
+If any groups or accounts other than the following are granted the ""Access this computer from the network"" user right, this is a finding:
+
+Administrators
+Remote Desktop Users
+
+If a domain application account such as for a management tool requires this user right, this would not be a finding.
+
+Vendor documentation must support the requirement for having the user right.
+
+The requirement must be documented with the ISSO.
+
+The application account, managed at the domain level, must meet requirements for application account passwords, such as length and frequency of changes as defined in the Windows Server STIGs.",Microsoft_Windows_11__STIG.xml:,,10,,,false,,,,,,,Not a Finding,Required local policy/configuration set.,"Checked. The ""Access this computer from the network"" user right required to only be assigned to the Administrators and Remote Desktop Users groups.",,,,10.20.10.105,02:4D:48:00:00:05,MH-LT-005,Windows
+Microsoft Windows 11,Microsoft_Windows_11_STIG,Release: 11 Benchmark Date: 30 Sep 2026,2,V-253482,medium,SV-253482r1268226,WN11-UR-000025,Unclass,,,"The ""Allow log on locally"" user right must only be assigned to the Administrators and Users groups.","Configure the policy value for Computer Configuration >> Windows Settings >> Security Settings >> Local Policies >> User Rights Assignment >> ""Allow log on locally"" to only include the following groups or accounts:
+
+Administrators
+Users","Inappropriate granting of user rights can provide system, administrative, and other high-level capabilities.
+
+Accounts with the ""Allow log on locally"" user right can log on interactively to a system.","CCI-000213
+Enforce approved authorizations for logical access to information and system resources in accordance with applicable access control policies.
+NIST SP 800-53::AC-3
+NIST SP 800-53A::AC-3.1
+NIST SP 800-53 Revision 4::AC-3
+NIST SP 800-53 Revision 5::AC-3",,"Verify the effective setting in Local Group Policy Editor.
+
+Run ""gpedit.msc"".
+
+Navigate to Local Computer Policy >> Computer Configuration >> Windows Settings >> Security Settings >> Local Policies >> User Rights Assignment.
+
+If any groups or accounts other than the following are granted the ""Allow log on locally"" user right, this is a finding:
+
+Administrators
+Users",Microsoft_Windows_11__STIG.xml:,,10,,,false,,,,,,,Not a Finding,Required local policy/configuration set.,"Checked. The ""Allow log on locally"" user right required to only be assigned to the Administrators and Users groups.",,,,10.20.10.105,02:4D:48:00:00:05,MH-LT-005,Windows
+Microsoft Windows 11,Microsoft_Windows_11_STIG,Release: 11 Benchmark Date: 30 Sep 2026,2,V-253491,medium,SV-253491r1268226,WN11-UR-000070,Unclass,,,"The ""Deny access to this computer from the network"" user right on workstations must be configured to prevent access from highly privileged domain accounts and local accounts on domain systems and unauthenticated access on all systems.","Configure the policy value for Computer Configuration >> Windows Settings >> Security Settings >> Local Policies >> User Rights Assignment >> ""Deny access to this computer from the network"" to include the following:
+
+Domain Systems Only:
+Enterprise Admins group
+Domain Admins group
+Local account (see Note below)
+
+All Systems:
+Guests group
+
+Privileged Access Workstations (PAWs) dedicated to the management of Active Directory are exempt from denying the Enterprise Admins and Domain Admins groups. (See the Windows Privileged Access Workstation STIG for PAW requirements.)
+
+Note: ""Local account"" is a built-in security group used to assign user rights and permissions to all local accounts.","Inappropriate granting of user rights can provide system, administrative, and other high-level capabilities.
+
+The ""Deny access to this computer from the network"" right defines the accounts that are prevented from logging on from the network.
+
+In an Active Directory Domain, denying logons to the Enterprise Admins and Domain Admins groups on lower trust systems helps mitigate the risk of privilege escalation from credential theft attacks, which could lead to the compromise of an entire domain.
+
+Local accounts on domain-joined systems must also be assigned this right to decrease the risk of lateral movement resulting from credential theft attacks.
+
+The Guests group must be assigned this right to prevent unauthenticated access.","CCI-000213
+Enforce approved authorizations for logical access to information and system resources in accordance with applicable access control policies.
+NIST SP 800-53::AC-3
+NIST SP 800-53A::AC-3.1
+NIST SP 800-53 Revision 4::AC-3
+NIST SP 800-53 Revision 5::AC-3",,"Verify the effective setting in Local Group Policy Editor.
+
+Run ""gpedit.msc"".
+
+Navigate to Local Computer Policy >> Computer Configuration >> Windows Settings >> Security Settings >> Local Policies >> User Rights Assignment.
+
+If the following groups or accounts are not defined for the ""Deny access to this computer from the network"" right, this is a finding:
+
+Domain Systems Only:
+Enterprise Admins group
+Domain Admins group
+Local account (see Note below)
+
+All Systems:
+Guests group
+
+Privileged Access Workstations (PAWs) dedicated to the management of Active Directory are exempt from denying the Enterprise Admins and Domain Admins groups. (See the Windows Privileged Access Workstation STIG for PAW requirements.)
+
+Note: ""Local account"" is a built-in security group used to assign user rights and permissions to all local accounts.",Microsoft_Windows_11__STIG.xml:,,10,,,false,,,,,,,Not Reviewed,Inventory lists Entra ID; no AD domain is assumed.,AD-specific applicability not established.,,,,10.20.10.105,02:4D:48:00:00:05,MH-LT-005,Windows
+Microsoft Windows 11,Microsoft_Windows_11_STIG,Release: 11 Benchmark Date: 30 Sep 2026,2,V-253492,medium,SV-253492r1268226,WN11-UR-000075,Unclass,,,"The ""Deny log on as a batch job"" user right on domain-joined workstations must be configured to prevent access from highly privileged domain accounts.","This requirement is applicable to domain-joined systems, for standalone systems this is NA.
+
+Configure the policy value for Computer Configuration >> Windows Settings >> Security Settings >> Local Policies >> User Rights Assignment >> ""Deny log on as a batch job"" to include the following:
+
+Domain Systems Only:
+Enterprise Admin Group
+Domain Admin Group","Inappropriate granting of user rights can provide system, administrative, and other high-level capabilities.
+
+The ""Deny log on as a batch job"" right defines accounts that are prevented from logging on to the system as a batch job, such as Task Scheduler.
+
+In an Active Directory Domain, denying logons to the Enterprise Admins and Domain Admins groups on lower trust systems helps mitigate the risk of privilege escalation from credential theft attacks which could lead to the compromise of an entire domain.","CCI-000213
+Enforce approved authorizations for logical access to information and system resources in accordance with applicable access control policies.
+NIST SP 800-53::AC-3
+NIST SP 800-53A::AC-3.1
+NIST SP 800-53 Revision 4::AC-3
+NIST SP 800-53 Revision 5::AC-3",,"This requirement is applicable to domain-joined systems, for standalone systems this is NA.
+
+Verify the effective setting in Local Group Policy Editor.
+Run ""gpedit.msc"".
+
+Navigate to Local Computer Policy >> Computer Configuration >> Windows Settings >> Security Settings >> Local Policies >> User Rights Assignment.
+
+If the following groups or accounts are not defined for the ""Deny log on as a batch job"" right, this is a finding:
+
+Domain Systems Only:
+Enterprise Admin Group
+Domain Admin Group",Microsoft_Windows_11__STIG.xml:,,10,,,false,,,,,,,Not Reviewed,Inventory lists Entra ID; no AD domain is assumed.,AD-specific applicability not established.,,,,10.20.10.105,02:4D:48:00:00:05,MH-LT-005,Windows
+Microsoft Windows 11,Microsoft_Windows_11_STIG,Release: 11 Benchmark Date: 30 Sep 2026,2,V-253493,medium,SV-253493r1268226,WN11-UR-000080,Unclass,,,"The ""Deny log on as a service"" user right on Windows 11 domain-joined workstations must be configured to prevent access from highly privileged domain accounts.","This requirement is applicable to domain-joined systems, for standalone systems this is NA.
+
+Configure the policy value for Computer Configuration >> Windows Settings >> Security Settings >> Local Policies >> User Rights Assignment >> ""Deny log on as a service"" to include the following:
+
+Domain Systems Only:
+Enterprise Admins Group
+Domain Admins Group","Inappropriate granting of user rights can provide system, administrative, and other high-level capabilities.
+
+The ""Deny log on as a service"" right defines accounts that are denied log on as a service.
+
+In an Active Directory Domain, denying logons to the Enterprise Admins and Domain Admins groups on lower trust systems helps mitigate the risk of privilege escalation from credential theft attacks which could lead to the compromise of an entire domain.
+
+Incorrect configurations could prevent services from starting and result in a DoS.","CCI-000213
+Enforce approved authorizations for logical access to information and system resources in accordance with applicable access control policies.
+NIST SP 800-53::AC-3
+NIST SP 800-53A::AC-3.1
+NIST SP 800-53 Revision 4::AC-3
+NIST SP 800-53 Revision 5::AC-3",,"This requirement is applicable to domain-joined systems, for standalone systems this is NA.
+
+Verify the effective setting in Local Group Policy Editor.
+Run ""gpedit.msc"".
+
+Navigate to Local Computer Policy >> Computer Configuration >> Windows Settings >> Security Settings >> Local Policies >> User Rights Assignment.
+
+If the following groups or accounts are not defined for the ""Deny log on as a service"" right , this is a finding:
+
+Domain Systems Only:
+Enterprise Admins Group
+Domain Admins Group",Microsoft_Windows_11__STIG.xml:,,10,,,false,,,,,,,Not Reviewed,Confirm scope/tailoring and required validation evidence.,Literal government-specific requirement not resolved.,,,,10.20.10.105,02:4D:48:00:00:05,MH-LT-005,Windows
+Microsoft Windows 11,Microsoft_Windows_11_STIG,Release: 11 Benchmark Date: 30 Sep 2026,2,V-253494,medium,SV-253494r1268226,WN11-UR-000085,Unclass,,,"The ""Deny log on locally"" user right on workstations must be configured to prevent access from highly privileged domain accounts on domain systems and unauthenticated access on all systems.","Configure the policy value for Computer Configuration >> Windows Settings >> Security Settings >> Local Policies >> User Rights Assignment >> ""Deny log on locally"" to include the following:
+
+Domain Systems Only:
+Enterprise Admins Group
+Domain Admins Group
+
+Privileged Access Workstations (PAWs) dedicated to the management of Active Directory are exempt from denying the Enterprise Admins and Domain Admins groups. (See the Windows Privileged Access Workstation STIG for PAW requirements.)
+
+All Systems:
+Guests Group","Inappropriate granting of user rights can provide system, administrative, and other high-level capabilities.
+
+The ""Deny log on locally"" right defines accounts that are prevented from logging on interactively.
+
+In an Active Directory Domain, denying logons to the Enterprise Admins and Domain Admins groups on lower trust systems helps mitigate the risk of privilege escalation from credential theft attacks, which could lead to the compromise of an entire domain.
+
+The Guests group must be assigned this right to prevent unauthenticated access.","CCI-000213
+Enforce approved authorizations for logical access to information and system resources in accordance with applicable access control policies.
+NIST SP 800-53::AC-3
+NIST SP 800-53A::AC-3.1
+NIST SP 800-53 Revision 4::AC-3
+NIST SP 800-53 Revision 5::AC-3",,"Verify the effective setting in Local Group Policy Editor.
+
+Run ""gpedit.msc"".
+
+Navigate to Local Computer Policy >> Computer Configuration >> Windows Settings >> Security Settings >> Local Policies >> User Rights Assignment.
+
+If the following groups or accounts are not defined for the ""Deny log on locally"" right, this is a finding.
+
+Domain Systems Only:
+Enterprise Admins Group
+Domain Admins Group
+
+Privileged Access Workstations (PAWs) dedicated to the management of Active Directory are exempt from denying the Enterprise Admins and Domain Admins groups. (See the Windows Privileged Access Workstation STIG for PAW requirements.)
+
+All Systems:
+Guests Group",Microsoft_Windows_11__STIG.xml:,,10,,,false,,,,,,,Not Reviewed,Inventory lists Entra ID; no AD domain is assumed.,AD-specific applicability not established.,,,,10.20.10.105,02:4D:48:00:00:05,MH-LT-005,Windows
+Microsoft Windows 11,Microsoft_Windows_11_STIG,Release: 11 Benchmark Date: 30 Sep 2026,2,V-253495,medium,SV-253495r1268226,WN11-UR-000090,Unclass,,,"The ""Deny log on through Remote Desktop Services"" user right on Windows 11 workstations must be configured to prevent access from highly privileged domain accounts and local accounts on domain systems and unauthenticated access on all systems.","Configure the policy value for Computer Configuration >> Windows Settings >> Security Settings >> Local Policies >> User Rights Assignment >> ""Deny log on through Remote Desktop Services"" to include the following:
+
+If Remote Desktop Services is not used by the organization, assign the Everyone group this right to prevent all access.
+
+Domain Systems Only:
+Enterprise Admins group
+Domain Admins group
+Local account (see Note below)
+
+All Systems:
+Guests group
+
+Privileged Access Workstations (PAWs) dedicated to the management of Active Directory are exempt from denying the Enterprise Admins and Domain Admins groups. (See the Windows Privileged Access Workstation STIG for PAW requirements.)
+
+Note: ""Local account"" is a built-in security group used to assign user rights and permissions to all local accounts.","Inappropriate granting of user rights can provide system, administrative, and other high-level capabilities.
+
+The ""Deny log on through Remote Desktop Services"" right defines the accounts that are prevented from logging on using Remote Desktop Services.
+
+If Remote Desktop Services is not used by the organization, the Everyone group must be assigned this right to prevent all access.
+
+In an Active Directory Domain, denying logons to the Enterprise Admins and Domain Admins groups on lower trust systems helps mitigate the risk of privilege escalation from credential theft attacks, which could lead to the compromise of an entire domain.
+
+Local accounts on domain-joined systems must also be assigned this right to decrease the risk of lateral movement resulting from credential theft attacks.
+
+The Guests group must be assigned this right to prevent unauthenticated access.","CCI-000213
+Enforce approved authorizations for logical access to information and system resources in accordance with applicable access control policies.
+NIST SP 800-53::AC-3
+NIST SP 800-53A::AC-3.1
+NIST SP 800-53 Revision 4::AC-3
+NIST SP 800-53 Revision 5::AC-3
+CCI-002314
+Employ automated mechanisms to control remote access methods.
+NIST SP 800-53 Revision 4::AC-17 (1)
+NIST SP 800-53 Revision 5::AC-17 (1)",,"Verify the effective setting in Local Group Policy Editor.
+
+Run ""gpedit.msc"".
+
+Navigate to Local Computer Policy >> Computer Configuration >> Windows Settings >> Security Settings >> Local Policies >> User Rights Assignment.
+
+If the following groups or accounts are not defined for the ""Deny log on through Remote Desktop Services"" right, this is a finding:
+
+If Remote Desktop Services is not used by the organization, the ""Everyone"" group can replace all of the groups listed below.
+
+Domain Systems Only:
+Enterprise Admins group
+Domain Admins group
+Local account (see Note below)
+
+All Systems:
+Guests group
+
+Privileged Access Workstations (PAWs) dedicated to the management of Active Directory are exempt from denying the Enterprise Admins and Domain Admins groups. (See the Windows Privileged Access Workstation STIG for PAW requirements.)
+
+Note: ""Local account"" is a built-in security group used to assign user rights and permissions to all local accounts.",Microsoft_Windows_11__STIG.xml:,,10,,,false,,,,,,,Not Reviewed,Confirm scope/tailoring and required validation evidence.,Literal government-specific requirement not resolved.,,,,10.20.10.105,02:4D:48:00:00:05,MH-LT-005,Windows
+Microsoft Windows 11,Microsoft_Windows_11_STIG,Release: 11 Benchmark Date: 30 Sep 2026,2,V-253265,high,SV-253265r1268226,WN11-00-000050,Unclass,,,Local volumes must be formatted using NTFS.,Format all local volumes to use NTFS.,"The ability to set access permissions and auditing is critical to maintaining the security and proper access controls of a system. To support this, volumes must be formatted using the NTFS file system.","CCI-000213
+Enforce approved authorizations for logical access to information and system resources in accordance with applicable access control policies.
+NIST SP 800-53::AC-3
+NIST SP 800-53A::AC-3.1
+NIST SP 800-53 Revision 4::AC-3
+NIST SP 800-53 Revision 5::AC-3",,"Run ""Computer Management"".
+Navigate to Storage >> Disk Management.
+
+If the ""File System"" column does not indicate ""NTFS"" for each volume assigned a drive letter, this is a finding.
+
+This does not apply to system partitions such the Recovery and EFI System Partition.",Microsoft_Windows_11__STIG.xml:,,10,,,false,,,,,,,Not a Finding,Required local policy/configuration set.,Checked. Local volumes required to be formatted using NTFS.,,,,10.20.10.105,02:4D:48:00:00:05,MH-LT-005,Windows
+Microsoft Windows 11,Microsoft_Windows_11_STIG,Release: 11 Benchmark Date: 30 Sep 2026,2,V-253480,medium,SV-253480r1268226,WN11-UR-000010,Unclass,,,"The ""Access this computer from the network"" user right must only be assigned to the Administrators and Remote Desktop Users groups.","Configure the policy value for Computer Configuration >> Windows Settings >> Security Settings >> Local Policies >> User Rights Assignment >> ""Access this computer from the network"" to only include the following groups or accounts:
+
+Administrators  
+Remote Desktop Users","Inappropriate granting of user rights can provide system, administrative, and other high-level capabilities.
+
+Accounts with the ""Access this computer from the network"" user right may access resources on the system, and must be limited to those that require it.","CCI-000213
+Enforce approved authorizations for logical access to information and system resources in accordance with applicable access control policies.
+NIST SP 800-53::AC-3
+NIST SP 800-53A::AC-3.1
+NIST SP 800-53 Revision 4::AC-3
+NIST SP 800-53 Revision 5::AC-3",,"Verify the effective setting in Local Group Policy Editor.
+Run ""gpedit.msc"".
+
+Navigate to Local Computer Policy >> Computer Configuration >> Windows Settings >> Security Settings >> Local Policies >> User Rights Assignment.
+
+If any groups or accounts other than the following are granted the ""Access this computer from the network"" user right, this is a finding:
+
+Administrators
+Remote Desktop Users
+
+If a domain application account such as for a management tool requires this user right, this would not be a finding.
+
+Vendor documentation must support the requirement for having the user right.
+
+The requirement must be documented with the ISSO.
+
+The application account, managed at the domain level, must meet requirements for application account passwords, such as length and frequency of changes as defined in the Windows Server STIGs.",Microsoft_Windows_11__STIG.xml:,,10,,,false,,,,,,,Not a Finding,Required local policy/configuration set.,"Checked. The ""Access this computer from the network"" user right required to only be assigned to the Administrators and Remote Desktop Users groups.",,,,10.20.10.105,02:4D:48:00:00:05,MH-LT-005,Windows
+Microsoft Windows 11,Microsoft_Windows_11_STIG,Release: 11 Benchmark Date: 30 Sep 2026,2,V-253482,medium,SV-253482r1268226,WN11-UR-000025,Unclass,,,"The ""Allow log on locally"" user right must only be assigned to the Administrators and Users groups.","Configure the policy value for Computer Configuration >> Windows Settings >> Security Settings >> Local Policies >> User Rights Assignment >> ""Allow log on locally"" to only include the following groups or accounts:
+
+Administrators
+Users","Inappropriate granting of user rights can provide system, administrative, and other high-level capabilities.
+
+Accounts with the ""Allow log on locally"" user right can log on interactively to a system.","CCI-000213
+Enforce approved authorizations for logical access to information and system resources in accordance with applicable access control policies.
+NIST SP 800-53::AC-3
+NIST SP 800-53A::AC-3.1
+NIST SP 800-53 Revision 4::AC-3
+NIST SP 800-53 Revision 5::AC-3",,"Verify the effective setting in Local Group Policy Editor.
+
+Run ""gpedit.msc"".
+
+Navigate to Local Computer Policy >> Computer Configuration >> Windows Settings >> Security Settings >> Local Policies >> User Rights Assignment.
+
+If any groups or accounts other than the following are granted the ""Allow log on locally"" user right, this is a finding:
+
+Administrators
+Users",Microsoft_Windows_11__STIG.xml:,,10,,,false,,,,,,,Not a Finding,Required local policy/configuration set.,"Checked. The ""Allow log on locally"" user right required to only be assigned to the Administrators and Users groups.",,,,10.20.10.105,02:4D:48:00:00:05,MH-LT-005,Windows
+Microsoft Windows 11,Microsoft_Windows_11_STIG,Release: 11 Benchmark Date: 30 Sep 2026,2,V-253491,medium,SV-253491r1268226,WN11-UR-000070,Unclass,,,"The ""Deny access to this computer from the network"" user right on workstations must be configured to prevent access from highly privileged domain accounts and local accounts on domain systems and unauthenticated access on all systems.","Configure the policy value for Computer Configuration >> Windows Settings >> Security Settings >> Local Policies >> User Rights Assignment >> ""Deny access to this computer from the network"" to include the following:
+
+Domain Systems Only:
+Enterprise Admins group
+Domain Admins group
+Local account (see Note below)
+
+All Systems:
+Guests group
+
+Privileged Access Workstations (PAWs) dedicated to the management of Active Directory are exempt from denying the Enterprise Admins and Domain Admins groups. (See the Windows Privileged Access Workstation STIG for PAW requirements.)
+
+Note: ""Local account"" is a built-in security group used to assign user rights and permissions to all local accounts.","Inappropriate granting of user rights can provide system, administrative, and other high-level capabilities.
+
+The ""Deny access to this computer from the network"" right defines the accounts that are prevented from logging on from the network.
+
+In an Active Directory Domain, denying logons to the Enterprise Admins and Domain Admins groups on lower trust systems helps mitigate the risk of privilege escalation from credential theft attacks, which could lead to the compromise of an entire domain.
+
+Local accounts on domain-joined systems must also be assigned this right to decrease the risk of lateral movement resulting from credential theft attacks.
+
+The Guests group must be assigned this right to prevent unauthenticated access.","CCI-000213
+Enforce approved authorizations for logical access to information and system resources in accordance with applicable access control policies.
+NIST SP 800-53::AC-3
+NIST SP 800-53A::AC-3.1
+NIST SP 800-53 Revision 4::AC-3
+NIST SP 800-53 Revision 5::AC-3",,"Verify the effective setting in Local Group Policy Editor.
+
+Run ""gpedit.msc"".
+
+Navigate to Local Computer Policy >> Computer Configuration >> Windows Settings >> Security Settings >> Local Policies >> User Rights Assignment.
+
+If the following groups or accounts are not defined for the ""Deny access to this computer from the network"" right, this is a finding:
+
+Domain Systems Only:
+Enterprise Admins group
+Domain Admins group
+Local account (see Note below)
+
+All Systems:
+Guests group
+
+Privileged Access Workstations (PAWs) dedicated to the management of Active Directory are exempt from denying the Enterprise Admins and Domain Admins groups. (See the Windows Privileged Access Workstation STIG for PAW requirements.)
+
+Note: ""Local account"" is a built-in security group used to assign user rights and permissions to all local accounts.",Microsoft_Windows_11__STIG.xml:,,10,,,false,,,,,,,Not Reviewed,Inventory lists Entra ID; no AD domain is assumed.,AD-specific applicability not established.,,,,10.20.10.105,02:4D:48:00:00:05,MH-LT-005,Windows
+Microsoft Windows 11,Microsoft_Windows_11_STIG,Release: 11 Benchmark Date: 30 Sep 2026,2,V-253492,medium,SV-253492r1268226,WN11-UR-000075,Unclass,,,"The ""Deny log on as a batch job"" user right on domain-joined workstations must be configured to prevent access from highly privileged domain accounts.","This requirement is applicable to domain-joined systems, for standalone systems this is NA.
+
+Configure the policy value for Computer Configuration >> Windows Settings >> Security Settings >> Local Policies >> User Rights Assignment >> ""Deny log on as a batch job"" to include the following:
+
+Domain Systems Only:
+Enterprise Admin Group
+Domain Admin Group","Inappropriate granting of user rights can provide system, administrative, and other high-level capabilities.
+
+The ""Deny log on as a batch job"" right defines accounts that are prevented from logging on to the system as a batch job, such as Task Scheduler.
+
+In an Active Directory Domain, denying logons to the Enterprise Admins and Domain Admins groups on lower trust systems helps mitigate the risk of privilege escalation from credential theft attacks which could lead to the compromise of an entire domain.","CCI-000213
+Enforce approved authorizations for logical access to information and system resources in accordance with applicable access control policies.
+NIST SP 800-53::AC-3
+NIST SP 800-53A::AC-3.1
+NIST SP 800-53 Revision 4::AC-3
+NIST SP 800-53 Revision 5::AC-3",,"This requirement is applicable to domain-joined systems, for standalone systems this is NA.
+
+Verify the effective setting in Local Group Policy Editor.
+Run ""gpedit.msc"".
+
+Navigate to Local Computer Policy >> Computer Configuration >> Windows Settings >> Security Settings >> Local Policies >> User Rights Assignment.
+
+If the following groups or accounts are not defined for the ""Deny log on as a batch job"" right, this is a finding:
+
+Domain Systems Only:
+Enterprise Admin Group
+Domain Admin Group",Microsoft_Windows_11__STIG.xml:,,10,,,false,,,,,,,Not Reviewed,Inventory lists Entra ID; no AD domain is assumed.,AD-specific applicability not established.,,,,10.20.10.105,02:4D:48:00:00:05,MH-LT-005,Windows
+Microsoft Windows 11,Microsoft_Windows_11_STIG,Release: 11 Benchmark Date: 30 Sep 2026,2,V-253493,medium,SV-253493r1268226,WN11-UR-000080,Unclass,,,"The ""Deny log on as a service"" user right on Windows 11 domain-joined workstations must be configured to prevent access from highly privileged domain accounts.","This requirement is applicable to domain-joined systems, for standalone systems this is NA.
+
+Configure the policy value for Computer Configuration >> Windows Settings >> Security Settings >> Local Policies >> User Rights Assignment >> ""Deny log on as a service"" to include the following:
+
+Domain Systems Only:
+Enterprise Admins Group
+Domain Admins Group","Inappropriate granting of user rights can provide system, administrative, and other high-level capabilities.
+
+The ""Deny log on as a service"" right defines accounts that are denied log on as a service.
+
+In an Active Directory Domain, denying logons to the Enterprise Admins and Domain Admins groups on lower trust systems helps mitigate the risk of privilege escalation from credential theft attacks which could lead to the compromise of an entire domain.
+
+Incorrect configurations could prevent services from starting and result in a DoS.","CCI-000213
+Enforce approved authorizations for logical access to information and system resources in accordance with applicable access control policies.
+NIST SP 800-53::AC-3
+NIST SP 800-53A::AC-3.1
+NIST SP 800-53 Revision 4::AC-3
+NIST SP 800-53 Revision 5::AC-3",,"This requirement is applicable to domain-joined systems, for standalone systems this is NA.
+
+Verify the effective setting in Local Group Policy Editor.
+Run ""gpedit.msc"".
+
+Navigate to Local Computer Policy >> Computer Configuration >> Windows Settings >> Security Settings >> Local Policies >> User Rights Assignment.
+
+If the following groups or accounts are not defined for the ""Deny log on as a service"" right , this is a finding:
+
+Domain Systems Only:
+Enterprise Admins Group
+Domain Admins Group",Microsoft_Windows_11__STIG.xml:,,10,,,false,,,,,,,Not Reviewed,Confirm scope/tailoring and required validation evidence.,Literal government-specific requirement not resolved.,,,,10.20.10.105,02:4D:48:00:00:05,MH-LT-005,Windows
+Microsoft Windows 11,Microsoft_Windows_11_STIG,Release: 11 Benchmark Date: 30 Sep 2026,2,V-253494,medium,SV-253494r1268226,WN11-UR-000085,Unclass,,,"The ""Deny log on locally"" user right on workstations must be configured to prevent access from highly privileged domain accounts on domain systems and unauthenticated access on all systems.","Configure the policy value for Computer Configuration >> Windows Settings >> Security Settings >> Local Policies >> User Rights Assignment >> ""Deny log on locally"" to include the following:
+
+Domain Systems Only:
+Enterprise Admins Group
+Domain Admins Group
+
+Privileged Access Workstations (PAWs) dedicated to the management of Active Directory are exempt from denying the Enterprise Admins and Domain Admins groups. (See the Windows Privileged Access Workstation STIG for PAW requirements.)
+
+All Systems:
+Guests Group","Inappropriate granting of user rights can provide system, administrative, and other high-level capabilities.
+
+The ""Deny log on locally"" right defines accounts that are prevented from logging on interactively.
+
+In an Active Directory Domain, denying logons to the Enterprise Admins and Domain Admins groups on lower trust systems helps mitigate the risk of privilege escalation from credential theft attacks, which could lead to the compromise of an entire domain.
+
+The Guests group must be assigned this right to prevent unauthenticated access.","CCI-000213
+Enforce approved authorizations for logical access to information and system resources in accordance with applicable access control policies.
+NIST SP 800-53::AC-3
+NIST SP 800-53A::AC-3.1
+NIST SP 800-53 Revision 4::AC-3
+NIST SP 800-53 Revision 5::AC-3",,"Verify the effective setting in Local Group Policy Editor.
+
+Run ""gpedit.msc"".
+
+Navigate to Local Computer Policy >> Computer Configuration >> Windows Settings >> Security Settings >> Local Policies >> User Rights Assignment.
+
+If the following groups or accounts are not defined for the ""Deny log on locally"" right, this is a finding.
+
+Domain Systems Only:
+Enterprise Admins Group
+Domain Admins Group
+
+Privileged Access Workstations (PAWs) dedicated to the management of Active Directory are exempt from denying the Enterprise Admins and Domain Admins groups. (See the Windows Privileged Access Workstation STIG for PAW requirements.)
+
+All Systems:
+Guests Group",Microsoft_Windows_11__STIG.xml:,,10,,,false,,,,,,,Not Reviewed,Inventory lists Entra ID; no AD domain is assumed.,AD-specific applicability not established.,,,,10.20.10.105,02:4D:48:00:00:05,MH-LT-005,Windows
+Microsoft Windows 11,Microsoft_Windows_11_STIG,Release: 11 Benchmark Date: 30 Sep 2026,2,V-253495,medium,SV-253495r1268226,WN11-UR-000090,Unclass,,,"The ""Deny log on through Remote Desktop Services"" user right on Windows 11 workstations must be configured to prevent access from highly privileged domain accounts and local accounts on domain systems and unauthenticated access on all systems.","Configure the policy value for Computer Configuration >> Windows Settings >> Security Settings >> Local Policies >> User Rights Assignment >> ""Deny log on through Remote Desktop Services"" to include the following:
+
+If Remote Desktop Services is not used by the organization, assign the Everyone group this right to prevent all access.
+
+Domain Systems Only:
+Enterprise Admins group
+Domain Admins group
+Local account (see Note below)
+
+All Systems:
+Guests group
+
+Privileged Access Workstations (PAWs) dedicated to the management of Active Directory are exempt from denying the Enterprise Admins and Domain Admins groups. (See the Windows Privileged Access Workstation STIG for PAW requirements.)
+
+Note: ""Local account"" is a built-in security group used to assign user rights and permissions to all local accounts.","Inappropriate granting of user rights can provide system, administrative, and other high-level capabilities.
+
+The ""Deny log on through Remote Desktop Services"" right defines the accounts that are prevented from logging on using Remote Desktop Services.
+
+If Remote Desktop Services is not used by the organization, the Everyone group must be assigned this right to prevent all access.
+
+In an Active Directory Domain, denying logons to the Enterprise Admins and Domain Admins groups on lower trust systems helps mitigate the risk of privilege escalation from credential theft attacks, which could lead to the compromise of an entire domain.
+
+Local accounts on domain-joined systems must also be assigned this right to decrease the risk of lateral movement resulting from credential theft attacks.
+
+The Guests group must be assigned this right to prevent unauthenticated access.","CCI-000213
+Enforce approved authorizations for logical access to information and system resources in accordance with applicable access control policies.
+NIST SP 800-53::AC-3
+NIST SP 800-53A::AC-3.1
+NIST SP 800-53 Revision 4::AC-3
+NIST SP 800-53 Revision 5::AC-3
+CCI-002314
+Employ automated mechanisms to control remote access methods.
+NIST SP 800-53 Revision 4::AC-17 (1)
+NIST SP 800-53 Revision 5::AC-17 (1)",,"Verify the effective setting in Local Group Policy Editor.
+
+Run ""gpedit.msc"".
+
+Navigate to Local Computer Policy >> Computer Configuration >> Windows Settings >> Security Settings >> Local Policies >> User Rights Assignment.
+
+If the following groups or accounts are not defined for the ""Deny log on through Remote Desktop Services"" right, this is a finding:
+
+If Remote Desktop Services is not used by the organization, the ""Everyone"" group can replace all of the groups listed below.
+
+Domain Systems Only:
+Enterprise Admins group
+Domain Admins group
+Local account (see Note below)
+
+All Systems:
+Guests group
+
+Privileged Access Workstations (PAWs) dedicated to the management of Active Directory are exempt from denying the Enterprise Admins and Domain Admins groups. (See the Windows Privileged Access Workstation STIG for PAW requirements.)
+
+Note: ""Local account"" is a built-in security group used to assign user rights and permissions to all local accounts.",Microsoft_Windows_11__STIG.xml:,,10,,,false,,,,,,,Not Reviewed,Confirm scope/tailoring and required validation evidence.,Literal government-specific requirement not resolved.,,,,10.20.10.105,02:4D:48:00:00:05,MH-LT-005,Windows
+Microsoft Windows 11,Microsoft_Windows_11_STIG,Release: 11 Benchmark Date: 30 Sep 2026,2,V-253265,high,SV-253265r1268226,WN11-00-000050,Unclass,,,Local volumes must be formatted using NTFS.,Format all local volumes to use NTFS.,"The ability to set access permissions and auditing is critical to maintaining the security and proper access controls of a system. To support this, volumes must be formatted using the NTFS file system.","CCI-000213
+Enforce approved authorizations for logical access to information and system resources in accordance with applicable access control policies.
+NIST SP 800-53::AC-3
+NIST SP 800-53A::AC-3.1
+NIST SP 800-53 Revision 4::AC-3
+NIST SP 800-53 Revision 5::AC-3",,"Run ""Computer Management"".
+Navigate to Storage >> Disk Management.
+
+If the ""File System"" column does not indicate ""NTFS"" for each volume assigned a drive letter, this is a finding.
+
+This does not apply to system partitions such the Recovery and EFI System Partition.",Microsoft_Windows_11__STIG.xml:,,10,,,false,,,,,,,Not a Finding,Required local policy/configuration set.,Checked. Local volumes required to be formatted using NTFS.,,,,10.20.10.105,02:4D:48:00:00:05,MH-LT-005,Windows
+Microsoft Windows 11,Microsoft_Windows_11_STIG,Release: 11 Benchmark Date: 30 Sep 2026,2,V-253480,medium,SV-253480r1268226,WN11-UR-000010,Unclass,,,"The ""Access this computer from the network"" user right must only be assigned to the Administrators and Remote Desktop Users groups.","Configure the policy value for Computer Configuration >> Windows Settings >> Security Settings >> Local Policies >> User Rights Assignment >> ""Access this computer from the network"" to only include the following groups or accounts:
+
+Administrators  
+Remote Desktop Users","Inappropriate granting of user rights can provide system, administrative, and other high-level capabilities.
+
+Accounts with the ""Access this computer from the network"" user right may access resources on the system, and must be limited to those that require it.","CCI-000213
+Enforce approved authorizations for logical access to information and system resources in accordance with applicable access control policies.
+NIST SP 800-53::AC-3
+NIST SP 800-53A::AC-3.1
+NIST SP 800-53 Revision 4::AC-3
+NIST SP 800-53 Revision 5::AC-3",,"Verify the effective setting in Local Group Policy Editor.
+Run ""gpedit.msc"".
+
+Navigate to Local Computer Policy >> Computer Configuration >> Windows Settings >> Security Settings >> Local Policies >> User Rights Assignment.
+
+If any groups or accounts other than the following are granted the ""Access this computer from the network"" user right, this is a finding:
+
+Administrators
+Remote Desktop Users
+
+If a domain application account such as for a management tool requires this user right, this would not be a finding.
+
+Vendor documentation must support the requirement for having the user right.
+
+The requirement must be documented with the ISSO.
+
+The application account, managed at the domain level, must meet requirements for application account passwords, such as length and frequency of changes as defined in the Windows Server STIGs.",Microsoft_Windows_11__STIG.xml:,,10,,,false,,,,,,,Not a Finding,Required local policy/configuration set.,"Checked. The ""Access this computer from the network"" user right required to only be assigned to the Administrators and Remote Desktop Users groups.",,,,10.20.10.105,02:4D:48:00:00:05,MH-LT-005,Windows
+Microsoft Windows 11,Microsoft_Windows_11_STIG,Release: 11 Benchmark Date: 30 Sep 2026,2,V-253482,medium,SV-253482r1268226,WN11-UR-000025,Unclass,,,"The ""Allow log on locally"" user right must only be assigned to the Administrators and Users groups.","Configure the policy value for Computer Configuration >> Windows Settings >> Security Settings >> Local Policies >> User Rights Assignment >> ""Allow log on locally"" to only include the following groups or accounts:
+
+Administrators
+Users","Inappropriate granting of user rights can provide system, administrative, and other high-level capabilities.
+
+Accounts with the ""Allow log on locally"" user right can log on interactively to a system.","CCI-000213
+Enforce approved authorizations for logical access to information and system resources in accordance with applicable access control policies.
+NIST SP 800-53::AC-3
+NIST SP 800-53A::AC-3.1
+NIST SP 800-53 Revision 4::AC-3
+NIST SP 800-53 Revision 5::AC-3",,"Verify the effective setting in Local Group Policy Editor.
+
+Run ""gpedit.msc"".
+
+Navigate to Local Computer Policy >> Computer Configuration >> Windows Settings >> Security Settings >> Local Policies >> User Rights Assignment.
+
+If any groups or accounts other than the following are granted the ""Allow log on locally"" user right, this is a finding:
+
+Administrators
+Users",Microsoft_Windows_11__STIG.xml:,,10,,,false,,,,,,,Not a Finding,Required local policy/configuration set.,"Checked. The ""Allow log on locally"" user right required to only be assigned to the Administrators and Users groups.",,,,10.20.10.105,02:4D:48:00:00:05,MH-LT-005,Windows
+Microsoft Windows 11,Microsoft_Windows_11_STIG,Release: 11 Benchmark Date: 30 Sep 2026,2,V-253491,medium,SV-253491r1268226,WN11-UR-000070,Unclass,,,"The ""Deny access to this computer from the network"" user right on workstations must be configured to prevent access from highly privileged domain accounts and local accounts on domain systems and unauthenticated access on all systems.","Configure the policy value for Computer Configuration >> Windows Settings >> Security Settings >> Local Policies >> User Rights Assignment >> ""Deny access to this computer from the network"" to include the following:
+
+Domain Systems Only:
+Enterprise Admins group
+Domain Admins group
+Local account (see Note below)
+
+All Systems:
+Guests group
+
+Privileged Access Workstations (PAWs) dedicated to the management of Active Directory are exempt from denying the Enterprise Admins and Domain Admins groups. (See the Windows Privileged Access Workstation STIG for PAW requirements.)
+
+Note: ""Local account"" is a built-in security group used to assign user rights and permissions to all local accounts.","Inappropriate granting of user rights can provide system, administrative, and other high-level capabilities.
+
+The ""Deny access to this computer from the network"" right defines the accounts that are prevented from logging on from the network.
+
+In an Active Directory Domain, denying logons to the Enterprise Admins and Domain Admins groups on lower trust systems helps mitigate the risk of privilege escalation from credential theft attacks, which could lead to the compromise of an entire domain.
+
+Local accounts on domain-joined systems must also be assigned this right to decrease the risk of lateral movement resulting from credential theft attacks.
+
+The Guests group must be assigned this right to prevent unauthenticated access.","CCI-000213
+Enforce approved authorizations for logical access to information and system resources in accordance with applicable access control policies.
+NIST SP 800-53::AC-3
+NIST SP 800-53A::AC-3.1
+NIST SP 800-53 Revision 4::AC-3
+NIST SP 800-53 Revision 5::AC-3",,"Verify the effective setting in Local Group Policy Editor.
+
+Run ""gpedit.msc"".
+
+Navigate to Local Computer Policy >> Computer Configuration >> Windows Settings >> Security Settings >> Local Policies >> User Rights Assignment.
+
+If the following groups or accounts are not defined for the ""Deny access to this computer from the network"" right, this is a finding:
+
+Domain Systems Only:
+Enterprise Admins group
+Domain Admins group
+Local account (see Note below)
+
+All Systems:
+Guests group
+
+Privileged Access Workstations (PAWs) dedicated to the management of Active Directory are exempt from denying the Enterprise Admins and Domain Admins groups. (See the Windows Privileged Access Workstation STIG for PAW requirements.)
+
+Note: ""Local account"" is a built-in security group used to assign user rights and permissions to all local accounts.",Microsoft_Windows_11__STIG.xml:,,10,,,false,,,,,,,Not Reviewed,Inventory lists Entra ID; no AD domain is assumed.,AD-specific applicability not established.,,,,10.20.10.105,02:4D:48:00:00:05,MH-LT-005,Windows
+Microsoft Windows 11,Microsoft_Windows_11_STIG,Release: 11 Benchmark Date: 30 Sep 2026,2,V-253492,medium,SV-253492r1268226,WN11-UR-000075,Unclass,,,"The ""Deny log on as a batch job"" user right on domain-joined workstations must be configured to prevent access from highly privileged domain accounts.","This requirement is applicable to domain-joined systems, for standalone systems this is NA.
+
+Configure the policy value for Computer Configuration >> Windows Settings >> Security Settings >> Local Policies >> User Rights Assignment >> ""Deny log on as a batch job"" to include the following:
+
+Domain Systems Only:
+Enterprise Admin Group
+Domain Admin Group","Inappropriate granting of user rights can provide system, administrative, and other high-level capabilities.
+
+The ""Deny log on as a batch job"" right defines accounts that are prevented from logging on to the system as a batch job, such as Task Scheduler.
+
+In an Active Directory Domain, denying logons to the Enterprise Admins and Domain Admins groups on lower trust systems helps mitigate the risk of privilege escalation from credential theft attacks which could lead to the compromise of an entire domain.","CCI-000213
+Enforce approved authorizations for logical access to information and system resources in accordance with applicable access control policies.
+NIST SP 800-53::AC-3
+NIST SP 800-53A::AC-3.1
+NIST SP 800-53 Revision 4::AC-3
+NIST SP 800-53 Revision 5::AC-3",,"This requirement is applicable to domain-joined systems, for standalone systems this is NA.
+
+Verify the effective setting in Local Group Policy Editor.
+Run ""gpedit.msc"".
+
+Navigate to Local Computer Policy >> Computer Configuration >> Windows Settings >> Security Settings >> Local Policies >> User Rights Assignment.
+
+If the following groups or accounts are not defined for the ""Deny log on as a batch job"" right, this is a finding:
+
+Domain Systems Only:
+Enterprise Admin Group
+Domain Admin Group",Microsoft_Windows_11__STIG.xml:,,10,,,false,,,,,,,Not Reviewed,Inventory lists Entra ID; no AD domain is assumed.,AD-specific applicability not established.,,,,10.20.10.105,02:4D:48:00:00:05,MH-LT-005,Windows
+Microsoft Windows 11,Microsoft_Windows_11_STIG,Release: 11 Benchmark Date: 30 Sep 2026,2,V-253493,medium,SV-253493r1268226,WN11-UR-000080,Unclass,,,"The ""Deny log on as a service"" user right on Windows 11 domain-joined workstations must be configured to prevent access from highly privileged domain accounts.","This requirement is applicable to domain-joined systems, for standalone systems this is NA.
+
+Configure the policy value for Computer Configuration >> Windows Settings >> Security Settings >> Local Policies >> User Rights Assignment >> ""Deny log on as a service"" to include the following:
+
+Domain Systems Only:
+Enterprise Admins Group
+Domain Admins Group","Inappropriate granting of user rights can provide system, administrative, and other high-level capabilities.
+
+The ""Deny log on as a service"" right defines accounts that are denied log on as a service.
+
+In an Active Directory Domain, denying logons to the Enterprise Admins and Domain Admins groups on lower trust systems helps mitigate the risk of privilege escalation from credential theft attacks which could lead to the compromise of an entire domain.
+
+Incorrect configurations could prevent services from starting and result in a DoS.","CCI-000213
+Enforce approved authorizations for logical access to information and system resources in accordance with applicable access control policies.
+NIST SP 800-53::AC-3
+NIST SP 800-53A::AC-3.1
+NIST SP 800-53 Revision 4::AC-3
+NIST SP 800-53 Revision 5::AC-3",,"This requirement is applicable to domain-joined systems, for standalone systems this is NA.
+
+Verify the effective setting in Local Group Policy Editor.
+Run ""gpedit.msc"".
+
+Navigate to Local Computer Policy >> Computer Configuration >> Windows Settings >> Security Settings >> Local Policies >> User Rights Assignment.
+
+If the following groups or accounts are not defined for the ""Deny log on as a service"" right , this is a finding:
+
+Domain Systems Only:
+Enterprise Admins Group
+Domain Admins Group",Microsoft_Windows_11__STIG.xml:,,10,,,false,,,,,,,Not Reviewed,Confirm scope/tailoring and required validation evidence.,Literal government-specific requirement not resolved.,,,,10.20.10.105,02:4D:48:00:00:05,MH-LT-005,Windows
+Microsoft Windows 11,Microsoft_Windows_11_STIG,Release: 11 Benchmark Date: 30 Sep 2026,2,V-253494,medium,SV-253494r1268226,WN11-UR-000085,Unclass,,,"The ""Deny log on locally"" user right on workstations must be configured to prevent access from highly privileged domain accounts on domain systems and unauthenticated access on all systems.","Configure the policy value for Computer Configuration >> Windows Settings >> Security Settings >> Local Policies >> User Rights Assignment >> ""Deny log on locally"" to include the following:
+
+Domain Systems Only:
+Enterprise Admins Group
+Domain Admins Group
+
+Privileged Access Workstations (PAWs) dedicated to the management of Active Directory are exempt from denying the Enterprise Admins and Domain Admins groups. (See the Windows Privileged Access Workstation STIG for PAW requirements.)
+
+All Systems:
+Guests Group","Inappropriate granting of user rights can provide system, administrative, and other high-level capabilities.
+
+The ""Deny log on locally"" right defines accounts that are prevented from logging on interactively.
+
+In an Active Directory Domain, denying logons to the Enterprise Admins and Domain Admins groups on lower trust systems helps mitigate the risk of privilege escalation from credential theft attacks, which could lead to the compromise of an entire domain.
+
+The Guests group must be assigned this right to prevent unauthenticated access.","CCI-000213
+Enforce approved authorizations for logical access to information and system resources in accordance with applicable access control policies.
+NIST SP 800-53::AC-3
+NIST SP 800-53A::AC-3.1
+NIST SP 800-53 Revision 4::AC-3
+NIST SP 800-53 Revision 5::AC-3",,"Verify the effective setting in Local Group Policy Editor.
+
+Run ""gpedit.msc"".
+
+Navigate to Local Computer Policy >> Computer Configuration >> Windows Settings >> Security Settings >> Local Policies >> User Rights Assignment.
+
+If the following groups or accounts are not defined for the ""Deny log on locally"" right, this is a finding.
+
+Domain Systems Only:
+Enterprise Admins Group
+Domain Admins Group
+
+Privileged Access Workstations (PAWs) dedicated to the management of Active Directory are exempt from denying the Enterprise Admins and Domain Admins groups. (See the Windows Privileged Access Workstation STIG for PAW requirements.)
+
+All Systems:
+Guests Group",Microsoft_Windows_11__STIG.xml:,,10,,,false,,,,,,,Not Reviewed,Inventory lists Entra ID; no AD domain is assumed.,AD-specific applicability not established.,,,,10.20.10.105,02:4D:48:00:00:05,MH-LT-005,Windows
+Microsoft Windows 11,Microsoft_Windows_11_STIG,Release: 11 Benchmark Date: 30 Sep 2026,2,V-253495,medium,SV-253495r1268226,WN11-UR-000090,Unclass,,,"The ""Deny log on through Remote Desktop Services"" user right on Windows 11 workstations must be configured to prevent access from highly privileged domain accounts and local accounts on domain systems and unauthenticated access on all systems.","Configure the policy value for Computer Configuration >> Windows Settings >> Security Settings >> Local Policies >> User Rights Assignment >> ""Deny log on through Remote Desktop Services"" to include the following:
+
+If Remote Desktop Services is not used by the organization, assign the Everyone group this right to prevent all access.
+
+Domain Systems Only:
+Enterprise Admins group
+Domain Admins group
+Local account (see Note below)
+
+All Systems:
+Guests group
+
+Privileged Access Workstations (PAWs) dedicated to the management of Active Directory are exempt from denying the Enterprise Admins and Domain Admins groups. (See the Windows Privileged Access Workstation STIG for PAW requirements.)
+
+Note: ""Local account"" is a built-in security group used to assign user rights and permissions to all local accounts.","Inappropriate granting of user rights can provide system, administrative, and other high-level capabilities.
+
+The ""Deny log on through Remote Desktop Services"" right defines the accounts that are prevented from logging on using Remote Desktop Services.
+
+If Remote Desktop Services is not used by the organization, the Everyone group must be assigned this right to prevent all access.
+
+In an Active Directory Domain, denying logons to the Enterprise Admins and Domain Admins groups on lower trust systems helps mitigate the risk of privilege escalation from credential theft attacks, which could lead to the compromise of an entire domain.
+
+Local accounts on domain-joined systems must also be assigned this right to decrease the risk of lateral movement resulting from credential theft attacks.
+
+The Guests group must be assigned this right to prevent unauthenticated access.","CCI-000213
+Enforce approved authorizations for logical access to information and system resources in accordance with applicable access control policies.
+NIST SP 800-53::AC-3
+NIST SP 800-53A::AC-3.1
+NIST SP 800-53 Revision 4::AC-3
+NIST SP 800-53 Revision 5::AC-3
+CCI-002314
+Employ automated mechanisms to control remote access methods.
+NIST SP 800-53 Revision 4::AC-17 (1)
+NIST SP 800-53 Revision 5::AC-17 (1)",,"Verify the effective setting in Local Group Policy Editor.
+
+Run ""gpedit.msc"".
+
+Navigate to Local Computer Policy >> Computer Configuration >> Windows Settings >> Security Settings >> Local Policies >> User Rights Assignment.
+
+If the following groups or accounts are not defined for the ""Deny log on through Remote Desktop Services"" right, this is a finding:
+
+If Remote Desktop Services is not used by the organization, the ""Everyone"" group can replace all of the groups listed below.
+
+Domain Systems Only:
+Enterprise Admins group
+Domain Admins group
+Local account (see Note below)
+
+All Systems:
+Guests group
+
+Privileged Access Workstations (PAWs) dedicated to the management of Active Directory are exempt from denying the Enterprise Admins and Domain Admins groups. (See the Windows Privileged Access Workstation STIG for PAW requirements.)
+
+Note: ""Local account"" is a built-in security group used to assign user rights and permissions to all local accounts.",Microsoft_Windows_11__STIG.xml:,,10,,,false,,,,,,,Not Reviewed,Confirm scope/tailoring and required validation evidence.,Literal government-specific requirement not resolved.,,,,10.20.10.105,02:4D:48:00:00:05,MH-LT-005,Windows
+~~~~~~~ Unclassified ~~~~~~,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,

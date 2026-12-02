@@ -1,0 +1,39 @@
+~~~~~~~ Unclassified ~~~~~~
+"Benchmark Name","Benchmark ID","Version","Group ID","Severity","Rule ID","STIG ID","Classification","Asset Posture","SRG ID","Rule Title","Fix Text","Discussion","CCIs","Legacy IDs","Check Content","Check Content Ref","IA Controls","Weight","False Positives","False Negatives","Documentable","Security Override Guidance","Potential Impacts","Third Party Tools","Responsibility","Mitigations","Mitigation Control","Status","Comments","Finding Details","Severity Override","Severity Override Reason","FQDN","IP Address","MAC Address","Host Name","Technology Area","Release Info"
+"Application Security and Development","Application_Security_Development_STIG","6","V-222556","medium","SV-222556r961053","APSC-DV-001870","Unclass",,"","The application must uniquely identify and authenticate non-organizational users (or processes acting on behalf of non-organizational users).","Configure the application to identify and authenticate all non-organizational users.","Lack of authentication and identification enables non-organizational users to gain access to the application or possibly other information systems and provides an opportunity for intruders to compromise resources within the application or information system.
+
+Non-organizational users include all information system users other than organizational users which include organizational employees or individuals the organization deems to have equivalent status of employees (e.g., contractors and guest researchers).
+
+Non-organizational users must be uniquely identified and authenticated for all accesses other than those accesses explicitly identified and documented by the organization when related to the use of anonymous access, such as accessing a web server.","CCI-000804
+Uniquely identify and authenticate non-organizational users or processes acting on behalf of non-organizational users.
+NIST SP 800-53::IA-8
+NIST SP 800-53A::IA-8.1
+NIST SP 800-53 Revision 4::IA-8
+NIST SP 800-53 Revision 5::IA-8
+","","Review the application documentation and interview the application administrator.
+
+If the application does not host non-organizational users, this requirement is not applicable.
+
+Review the application and verify authentication is enabled and required in order for users to access the application.
+
+Review the application user base and determine if all user accounts are documented and assigned to a unique individual.
+
+Review risk acceptance documentation to determine if there are specific accesses identified that do not require authentication.
+
+If the application does not identify and authenticate non-organizational users and there is no risk acceptance documentation approving the exception, this is a finding.","Application_Security_and_Development_STIG.xml:","","10.0","","","false","","","","","","","Not Reviewed","Review APSC-DV-001870 with application maintainer.","Not checked. Application design/test evidence needed.",,,"","10.20.10.105","02:4D:48:00:00:05","MH-LT-005","Windows","Release: 5 Benchmark Date: 30 Sep 2026"
+"Database Security Requirements Guide","Database_Generic","4","V-206563","medium","SV-206563r961053","SRG-APP-000180-DB-000115","Unclass",,"","The DBMS must uniquely identify and authenticate non-organizational users (or processes acting on behalf of non-organizational users).","Configure DBMS settings to uniquely identify and authenticate all non-organizational users who log onto the system.","Non-organizational users include all information system users other than organizational users, which include organizational employees or individuals the organization deems to have equivalent status of employees (e.g., contractors, guest researchers, individuals from allied nations). 
+
+Non-organizational users shall be uniquely identified and authenticated for all accesses other than those accesses explicitly identified and documented by the organization when related to the use of anonymous access, such as accessing a web server. 
+
+Accordingly, a risk assessment is used in determining the authentication needs of the organization. 
+
+Scalability, practicality, and security are simultaneously considered in balancing the need to ensure ease of use for access to federal information and information systems with the need to protect and adequately mitigate risk to organizational operations, organizational assets, individuals, other organizations, and the Nation.","CCI-000804
+Uniquely identify and authenticate non-organizational users or processes acting on behalf of non-organizational users.
+NIST SP 800-53::IA-8
+NIST SP 800-53A::IA-8.1
+NIST SP 800-53 Revision 4::IA-8
+NIST SP 800-53 Revision 5::IA-8
+","","Review DBMS settings to determine whether non-organizational users are uniquely identified and authenticated when logging onto the system.
+
+If non-organizational users are not uniquely identified and authenticated, this is a finding.","Database_Generic_SRG.xml:","","10.0","","","false","","","","","","","Not Reviewed","Need PostgreSQL implementation evidence for SRG-APP-000180-DB-000115.","Database-specific check not completed.",,,"","10.20.10.105","02:4D:48:00:00:05","MH-LT-005","Windows","Release: 6 Benchmark Date: 30 Sep 2026"
+~~~~~~~ Unclassified ~~~~~~
